@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>User Profile</h2>
+<form action="/auth/profile" method="post">
+    <label for="first_name">First Name:</label>
+    <input type="text" id="first_name" name="first_name" value="{{ user.first_name }}" required>
+
+    <label for="last_name">Last Name:</label>
+    <input type="text" id="last_name" name="last_name" value="{{ user.last_name }}" required>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" value="{{ user.email }}" required>
+
+    <label for="profile_picture">Profile Picture URL:</label>
+    <input type="text" id="profile_picture" name="profile_picture" value="{{ user.profile_picture }}">
+
+    <label for="contact_number">Contact Number:</label>
+    <input type="text" id="contact_number" name="contact_number" value="{{ user.contact_number }}">
+
+    <label for="address_line_1">Address Line 1:</label>
+    <input type="text" id="address_line_1" name="address_line_1" value="{{ user.address_line_1 }}">
+
+    <label for="address_line_2">Address Line 2:</label>
+    <input type="text" id="address_line_2" name="address_line_2" value="{{ user.address_line_2 }}">
+
+    <label for="city">City:</label>
+    <input type="text" id="city" name="city" value="{{ user.city }}">
+
+    <label for="state_prov">State/Province:</label>
+    <input type="text" id="state_prov" name="state_prov" value="{{ user.state_prov }}">
+
+    <label for="postal_code">Postal Code:</label>
+    <input type="text" id="postal_code" name="postal_code" value="{{ user.postal_code }}">
+
+    <label for="country">Country:</label>
+    <input type="text" id="country" name="country" value="{{ user.country }}">
+
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" value="{{ user.username }}" required>
+
+    <label for="language_preference">Language Preference:</label>
+    <input type="text" id="language_preference" name="language_preference" value="{{ user.language_preference }}" required>
+
+    <label for="time_zone">Time Zone:</label>
+    <input type="text" id="time_zone" name="time_zone" value="{{ user.time_zone }}" required>
+
+    <label for="email_notifications">Email Notifications:</label>
+    <input type="checkbox" id="email_notifications" name="email_notifications" {% if user.email_notifications %}checked{% endif %}>
+
+    <label for="sms_notifications">SMS Notifications:</label>
+    <input type="checkbox" id="sms_notifications" name="sms_notifications" {% if user.sms_notifications %}checked{% endif %}>
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password">
+
+    <button type="submit">Update Profile</button>
+</form>
+{% endblock %}

@@ -1,0 +1,45 @@
+<!-- app/templates/dashboard.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<section class="container">
+    <div class="grid">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav>
+                <ul>
+                    <li><a href="/auth/profile">Profile</a></li>
+                    <li><a href="/writing/upload">Upload Writing Samples</a></li>
+                    <li><a href="/style/create">Create Style Guide</a></li>
+                    <li><a href="/test/test">Test Style Guide</a></li>
+                    <li><a href="/settings">Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <h2>Dashboard Overview</h2>
+            <p>Welcome to your dashboard. Here you can manage your writing samples, style guides, and account settings.</p>
+            
+            <section>
+                <h3>Recent Activities</h3>
+                <ul>
+                    <li>Uploaded a new writing sample: "Blog Post - AI in Healthcare"</li>
+                    <li>Updated style guide: "Professional Email Communication"</li>
+                    <li>Tested style guide: "Conversational Tone"</li>
+                </ul>
+            </section>
+            
+            <section>
+                <h3>Quick Actions</h3>
+                <div class="grid">
+                    <a href="/writing/upload" class="contrast button">Upload New Sample</a>
+                    <a href="/style/create" class="secondary button">Create New Style Guide</a>
+                    <a href="/test/test" class="button">Test Style Guide</a>
+                </div>
+            </section>
+        </div>
+    </div>
+</section>
+{% endblock %}

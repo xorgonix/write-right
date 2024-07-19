@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="container">
+    <section class="hero">
+        <h1>Welcome to Write Right</h1>
+        <p>Your AI-powered writing assistant to match your style.</p>
+        <a href="/auth/register" class="button primary">Get Started</a>
+        <a href="/auth/login" class="button">Login</a>
+    </section>
+
+    <section class="features">
+        <h2>Features</h2>
+        <div class="grid">
+            <article>
+                <h3>Personalized Style</h3>
+                <p>Match your writing style effortlessly.</p>
+            </article>
+            <article>
+                <h3>Multi-Channel</h3>
+                <p>Use for SMS, IM, Email, and more.</p>
+            </article>
+            <article>
+                <h3>Efficient</h3>
+                <p>Save time and enhance productivity.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <h2>How It Works</h2>
+        <ol>
+            <li>Register and log in</li>
+            <li>Upload your writing samples</li>
+            <li>Generate your style guide</li>
+            <li>Test and refine your writing style</li>
+        </ol>
+    </section>
+
+    <section class="testimonials">
+        <h2>Testimonials</h2>
+        <blockquote>
+            <p>"Write Right transformed my customer emails. My responses are now consistent and professional."</p>
+            <footer>Jane D.</footer>
+        </blockquote>
+        <blockquote>
+            <p>"I love how my AI now writes in my exact style. It's like having a personal assistant!"</p>
+            <footer>John S.</footer>
+        </blockquote>
+    </section>
+</main>
+{% endblock %}

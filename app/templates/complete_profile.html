@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Complete Your Profile</h2>
+<form action="/auth/complete_profile" method="post">
+    <label for="contact_number">Contact Number:</label>
+    <input type="text" id="contact_number" name="contact_number">
+
+    <label for="address_line_1">Address Line 1:</label>
+    <input type="text" id="address_line_1" name="address_line_1">
+
+    <label for="address_line_2">Address Line 2:</label>
+    <input type="text" id="address_line_2" name="address_line_2">
+
+    <label for="city">City:</label>
+    <input type="text" id="city" name="city">
+
+    <label for="state_prov">State/Province:</label>
+    <input type="text" id="state_prov" name="state_prov">
+
+    <label for="postal_code">Postal Code:</label>
+    <input type="text" id="postal_code" name="postal_code">
+
+    <label for="country">Country:</label>
+    <input type="text" id="country" name="country">
+
+    <label for="language_preference">Language Preference:</label>
+    <input type="text" id="language_preference" name="language_preference" value="English">
+
+    <label for="time_zone">Time Zone:</label>
+    <input type="text" id="time_zone" name="time_zone" value="UTC">
+
+    <label for="email_notifications">Email Notifications:</label>
+    <input type="checkbox" id="email_notifications" name="email_notifications" checked>
+
+    <label for="sms_notifications">SMS Notifications:</label>
+    <input type="checkbox" id="sms_notifications" name="sms_notifications">
+
+    <button type="submit">Complete Profile</button>
+</form>
+{% endblock %}
