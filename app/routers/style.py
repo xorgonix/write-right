@@ -29,11 +29,11 @@ async def post_create_style(request: Request, db: Session = Depends(get_db), use
         raise HTTPException(status_code=400, detail="Text input is required.")
     
     # Analyze the user text
-    tone_vocabulary, tone_vocabulary_tokens_input, tone_vocabulary_tokens_output, tone_vocabulary_tokens_total, tone_vocabulary_time_taken  = await analyze_tone_and_vocabulary(user_text)
-    sentence_structure_punctuation, sentence_structure_punctuation_token_input,  sentence_structure_punctuation_tolken_output,  sentence_structure_punctuation_tokens_total,   sentence_structure_punctuation_time = await analyze_sentence_structure_and_punctuation(user_text)
+    tone_vocabulary, tone_vocabulary_tokens_input, tone_vocabulary_tokens_output, tone_vocabulary_tokens_total, tone_vocabulary_time_taken = await analyze_tone_and_vocabulary(user_text)
+    sentence_structure_punctuation, sentence_structure_tokens_input, sentence_structure_tokens_output, sentence_structure_tokens_total, sentence_structure_time_taken = await analyze_sentence_structure_and_punctuation(user_text)
     formatting_themes, formatting_themes_tokens_input, formatting_themes_tokens_output, formatting_themes_tokens_total, formatting_themes_time_taken = await analyze_formatting_and_common_themes(user_text)
-    words_and_phrases, words_and_phrases_tokens_input, words_and_phrases_tokens_output, words_and_phrases_tokens_total, words_and_phrases_time_taken  = await analyze_words_and_phrases(user_text)
-    
+    words_and_phrases, words_and_phrases_tokens_input, words_and_phrases_tokens_output, words_and_phrases_tokens_total, words_and_phrases_time_taken = await analyze_words_and_phrases(user_text)
+
     
     # Synthesize the style guide
     style_guide, style_guide_tokens_input, style_guide_tokens_output, style_guide_tokens_total, style_guide_time_taken = await synthesize_style_guide(tone_vocabulary, sentence_structure_punctuation, formatting_themes, words_and_phrases)
@@ -44,10 +44,30 @@ async def post_create_style(request: Request, db: Session = Depends(get_db), use
         name=name,
         document=user_text,
         tone_vocabulary=tone_vocabulary,
+        tone_vocabulary_tokens_input=tone_vocabulary_tokens_input,
+        tone_vocabulary_tokens_output=tone_vocabulary_tokens_output,
+        tone_vocabulary_tokens_total=tone_vocabulary_tokens_total,
+        tone_vocabulary_time_taken=tone_vocabulary_time_taken,
         sentence_structure=sentence_structure_punctuation,
+        sentence_structure_tokens_input=sentence_structure_tokens_input,
+        sentence_structure_tokens_output=sentence_structure_tokens_output,
+        sentence_structure_tokens_total=sentence_structure_tokens_total,
+        sentence_structure_time_taken=sentence_structure_time_taken,
         formatting_themes=formatting_themes,
+        formatting_themes_tokens_input=formatting_themes_tokens_input,
+        formatting_themes_tokens_output=formatting_themes_tokens_output,
+        formatting_themes_tokens_total=formatting_themes_tokens_total,
+        formatting_themes_time_taken=formatting_themes_time_taken,
         words_and_phrases=words_and_phrases,
+        words_and_phrases_tokens_input=words_and_phrases_tokens_input,
+        words_and_phrases_tokens_output=words_and_phrases_tokens_output,
+        words_and_phrases_tokens_total=words_and_phrases_tokens_total,
+        words_and_phrases_time_taken=words_and_phrases_time_taken,
         style_guide=style_guide,
+        style_guide_tokens_input=style_guide_tokens_input,
+        style_guide_tokens_output=style_guide_tokens_output,
+        style_guide_tokens_total=style_guide_tokens_total,
+        style_guide_time_taken=style_guide_time_taken,
         # Save other details if necessary
     )
     db.add(style_doc)

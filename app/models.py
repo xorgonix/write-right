@@ -1,5 +1,5 @@
 # app/models.py
-from sqlalchemy import Column, Integer, String, Text, Boolean, DateTime, ForeignKey
+from sqlalchemy import Column, Integer, String, Float, Text, Boolean, DateTime, ForeignKey
 from sqlalchemy.orm import relationship
 from datetime import datetime
 from .database import Base
@@ -65,7 +65,32 @@ class StyleDoc(Base):
     words_and_phrases = Column(Text)
     style_guide = Column(Text)
     
-    user = relationship("User", back_populates="style_docs")
+    # New columns for token and time usage
+    tone_vocabulary_tokens_input = Column(Integer)
+    tone_vocabulary_tokens_output = Column(Integer)
+    tone_vocabulary_tokens_total = Column(Integer)
+    tone_vocabulary_time_taken = Column(Float)
 
+    sentence_structure_tokens_input = Column(Integer)
+    sentence_structure_tokens_output = Column(Integer)
+    sentence_structure_tokens_total = Column(Integer)
+    sentence_structure_time_taken = Column(Float)
+
+    formatting_themes_tokens_input = Column(Integer)
+    formatting_themes_tokens_output = Column(Integer)
+    formatting_themes_tokens_total = Column(Integer)
+    formatting_themes_time_taken = Column(Float)
+
+    words_and_phrases_tokens_input = Column(Integer)
+    words_and_phrases_tokens_output = Column(Integer)
+    words_and_phrases_tokens_total = Column(Integer)
+    words_and_phrases_time_taken = Column(Float)
+
+    style_guide_tokens_input = Column(Integer)
+    style_guide_tokens_output = Column(Integer)
+    style_guide_tokens_total = Column(Integer)
+    style_guide_time_taken = Column(Float)
+
+    user = relationship("User", back_populates="style_docs")
 # In your User model, you should have:
 # style_docs = relationship("StyleDoc", back_populates="user")
