@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Create Style Guide</h1>
+<form method="post">
+
+    <label for="name">Document Name:</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="user_text">Paste your text here:</label>
+    <textarea id="user_text" name="user_text" rows="10" required></textarea>
+
+    <button type="submit">Create Style Guide</button>
+</form>
+{% endblock %}

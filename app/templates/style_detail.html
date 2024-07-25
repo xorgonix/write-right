@@ -1,22 +1,40 @@
-{% extends "base.html" %}
-
-{% block content %}
+ {% block content %}
 <h1>{{ style.name }}</h1>
 
-<h2>Tone and Vocabulary</h2>
-<p>{{ tone_vocabulary | safe }}</p>
+<section class="grid">
+  <article>
+    <h2>Tone and Vocabulary</h2>
+    <p>{{ tone_vocabulary | safe }}</p>
+  </article>
+</section>
 
-<h2>Sentence Structure and Punctuation</h2>
-<p>{{ sentence_structure_punctuation | safe }}</p>
+<section class="grid">
+  <article>
+    <h2>Sentence Structure and Punctuation</h2>
+    <p>{{ sentence_structure_punctuation | safe }}</p>
+  </article>
+</section>
 
-<h2>Formatting and Common Themes</h2>
-<p>{{ formatting_themes | safe }}</p>
+<section class="grid">
+  <article>
+    <h2>Formatting and Common Themes</h2>
+    <p>{{ formatting_themes | safe }}</p>
+  </article>
+</section>
 
-<h2>Frequent Words and Phrases</h2>
-<p>{{ words_and_phrases | safe }}</p>
+<section class="grid">
+  <article>
+    <h2>Frequent Words and Phrases</h2>
+    <p>{{ words_and_phrases | safe }}</p>
+  </article>
+</section>
 
-<h2>Style Guide</h2>
-<p>{{ style_guide | safe }}</p>
+<section class="grid">
+  <article>
+    <h2>Style Guide</h2>
+    <p>{{ style_guide | safe }}</p>
+  </article>
+</section>
 
 <a href="/style/styles" class="button">Back to Style Guides</a>
 {% endblock %}

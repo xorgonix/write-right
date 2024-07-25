@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Test Style Guide</h2>
+<form action="/test" method="post">
+    <label for="text">Text to Test:</label>
+    <textarea id="text" name="text" required></textarea>
+    <button type="submit">Test</button>
+</form>
+{% endblock %}

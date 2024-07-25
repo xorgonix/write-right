@@ -1,52 +1,179 @@
 {% extends "base.html" %}
 
 {% block content %}
-<main class="container">
-    <section class="hero">
-        <h1>Welcome to Write Right</h1>
-        <p>Your AI-powered writing assistant to match your style.</p>
-        <a href="/auth/register" class="button primary">Get Started</a>
-        <a href="/auth/login" class="button">Login</a>
-    </section>
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Unleash Your Unique Voice with Write-Right</h1>
+        <p>Transform your content with AI that sounds just like you—or even better! Say goodbye to generic AI content and hello to personalized perfection.</p>
+        <a href="/auth/register" class="button primary">Get Started for Free</a>
+        <a href="/auth/login" class="button secondary">Login</a>
+    </div>
+</section>
 
-    <section class="features">
-        <h2>Features</h2>
-        <div class="grid">
-            <article>
-                <h3>Personalized Style</h3>
-                <p>Match your writing style effortlessly.</p>
-            </article>
-            <article>
-                <h3>Multi-Channel</h3>
-                <p>Use for SMS, IM, Email, and more.</p>
-            </article>
-            <article>
-                <h3>Efficient</h3>
-                <p>Save time and enhance productivity.</p>
-            </article>
+<!-- The Problem Section -->
+<section class="section problem" id="problem">
+    <h2>Why Do You Need Write-Right?</h2>
+    <div class="grid">
+        <article>
+            <h3>AI-Generated Content Lacks Personality</h3>
+            <p>Ever read something and thought, "This doesn’t sound like me at all"? AI-generated content often feels robotic and impersonal. Your unique voice gets lost. Write-Right ensures your content is natural, engaging, and sounds just like you.</p>
+        </article>
+        <article>
+            <h3>Consistency is Key</h3>
+            <p>Imagine your brand speaking with a unified voice. Consistent content builds trust and recognition. Write-Right provides a consistent voice across all your content, making your brand instantly recognizable and trustworthy.</p>
+        </article>
+        <article>
+            <h3>Save Time and Effort</h3>
+            <p>Think about the hours spent rewriting AI-generated text to fit your style. With Write-Right, you get it right the first time. Save time, reduce frustration, and focus on what truly matters—creating amazing content.</p>
+        </article>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="section about" id="about">
+    <h2>The Vision Behind Write-Right</h2>
+    <p>Hi, I'm [Your Name], the founder of Write-Right. After decades as an IT consultant for federal governments and Fortune 500 companies, I took a break in 2020 to care for my mother. During this time, I dove into the world of generative AI and realized a glaring issue: AI content lacked the personal touch. Armed with expertise in data modeling and AI, I created Write-Right to bridge this gap and bring your unique voice to life.</p>
+</section>
+
+<!-- The Solution Section -->
+<section class="section solution" id="solution">
+    <h2>The Solution: Personalized AI Style Guides</h2>
+    <div class="steps">
+        <div class="step">
+            <h3>Step 1: Upload Your Writing Samples</h3>
+            <p>Upload samples that capture your style. Our AI dissects these to understand your unique voice—tone, vocabulary, sentence structure, and more.</p>
         </div>
-    </section>
+        <div class="step">
+            <h3>Step 2: AI Analysis</h3>
+            <p>Our AI delves deep, analyzing every nuance of your writing style. The result? A detailed style guide that's unmistakably you.</p>
+        </div>
+        <div class="step">
+            <h3>Step 3: Generate Perfect Content</h3>
+            <p>Use your personalized style guide to create content that’s authentic, engaging, and sounds just like you. It's like having a personal ghostwriter!</p>
+        </div>
+        <div class="step">
+            <h3>Step 4: Seamless Integration</h3>
+            <p>Integrate your style guide directly into ChatGPT, custom GPT models, or any AI assistant. Our Chrome extension makes it effortless to use your style guide across different platforms.</p>
+        </div>
+    </div>
+</section>
 
-    <section class="how-it-works">
-        <h2>How It Works</h2>
-        <ol>
-            <li>Register and log in</li>
-            <li>Upload your writing samples</li>
-            <li>Generate your style guide</li>
-            <li>Test and refine your writing style</li>
-        </ol>
-    </section>
+<!-- Features Section -->
+<section class="section features" id="features">
+    <h2>Features That Set Us Apart</h2>
+    <div class="feature-list">
+        <div class="feature">
+            <h3>AI-Powered Style Matching</h3>
+            <p>Our AI captures your unique writing style with unparalleled accuracy. Your content will always be on point and true to your voice.</p>
+        </div>
+        <div class="feature">
+            <h3>Interactive Dashboard</h3>
+            <p>Fine-tune your style guide with our intuitive dashboard. Adjust tone, vocabulary, sentence structure, and more to perfection.</p>
+        </div>
+        <div class="feature">
+            <h3>Graphic EQ Interface</h3>
+            <p>Use our graphic EQ interface to tweak your style guide for different contexts and purposes. Achieve perfect output every time.</p>
+        </div>
+        <div class="feature">
+            <h3>Seamless Integration</h3>
+            <p>Effortlessly integrate Write-Right with your favorite platforms using our Chrome extension. Streamline your workflow and boost productivity.</p>
+        </div>
+        <div class="feature">
+            <h3>Comprehensive Feedback System</h3>
+            <p>Capture AI output, associate it with prompts and style guides, and refine through A/B testing to continuously improve your content.</p>
+        </div>
+        <div class="feature">
+            <h3>Real-Time Adjustments</h3>
+            <p>Make real-time adjustments to your style guide as you write. Ensure every piece of content is perfectly tuned to your evolving style.</p>
+        </div>
+        <div class="feature">
+            <h3>Collaborative Style Guide Creation</h3>
+            <p>Work with your team to create and refine style guides collaboratively. Ensure everyone is on the same page and producing consistent, high-quality content.</p>
+        </div>
+    </div>
+    <a href="/auth/register" class="button primary">Explore All Features</a>
+</section>
 
-    <section class="testimonials">
-        <h2>Testimonials</h2>
-        <blockquote>
-            <p>"Write Right transformed my customer emails. My responses are now consistent and professional."</p>
-            <footer>Jane D.</footer>
-        </blockquote>
-        <blockquote>
-            <p>"I love how my AI now writes in my exact style. It's like having a personal assistant!"</p>
-            <footer>John S.</footer>
-        </blockquote>
-    </section>
-</main>
+<!-- Who Needs Write-Right Section -->
+<section class="section target-audience" id="target-audience">
+    <h2>Who Needs Write-Right?</h2>
+    <p>Write-Right is perfect for content creators, businesses, and professionals who need consistent, high-quality written communication. Industries like marketing, publishing, education, and corporate communications would benefit greatly. Basically, if you need to produce top-notch, consistent content, Write-Right is for you.</p>
+</section>
+
+<!-- Customer Testimonials Section -->
+<section class="section testimonials" id="testimonials">
+    <h2>What Our Users Say</h2>
+    <div class="testimonial-list">
+        <div class="testimonial">
+            <p>"Write-Right has transformed the way I create content. The AI is incredibly accurate and easy to use."</p>
+            <p>- Jane Doe, Content Creator</p>
+        </div>
+        <div class="testimonial">
+            <p>"The onboarding process was seamless, and the results were amazing. Highly recommend!"</p>
+            <p>- John Smith, Blogger</p>
+        </div>
+        <div class="testimonial">
+            <p>"I love how Write-Right captures my writing style perfectly. It has made content creation so much easier."</p>
+            <p>- Emily Johnson, Author</p>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="section pricing" id="pricing">
+    <h2>Choose Your Plan</h2>
+    <div class="pricing-tiers">
+        <div class="tier">
+            <h3>Free</h3>
+            <p>Get started with basic features at no cost. Perfect for individuals looking to try out Write-Right.</p>
+        </div>
+        <div class="tier">
+            <h3>Pro</h3>
+            <p>Unlock advanced features for just $29/month. Ideal for professionals who need more power and flexibility in their content creation.</p>
+        </div>
+        <div class="tier">
+            <h3>Enterprise</h3>
+            <p>Access all features tailored for large businesses. Get custom solutions and pricing to meet your organization's needs.</p>
+        </div>
+    </div>
+    <a href="/auth/register" class="button primary">Get Started Free</a>
+    <a href="#contact" class="button secondary">Contact Sales</a>
+</section>
+
+<!-- Blog/Resources Section -->
+<section class="section blog" id="blog">
+    <h2>Latest Insights</h2>
+    <div class="blog-list">
+        <div class="blog-post">
+            <h3>How AI is Changing Content Creation</h3>
+            <p>Explore the impact of AI on the content creation industry and stay ahead of the curve.</p>
+        </div>
+        <div class="blog-post">
+            <h3>Tips for Writing in Different Styles</h3>
+            <p>Learn how to adapt your writing style to various contexts and audiences with these expert tips.</p>
+        </div>
+        <div class="blog-post">
+            <h3>The Future of AI in Writing</h3>
+            <p>Discover what the future holds for AI-powered writing tools and how they can benefit you.</p>
+        </div>
+    </div>
+    <a href="#blog" class="button primary">Visit Blog</a>
+</section>
+
+<!-- Contact Section -->
+<section class="section contact" id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact-form">
+        <form>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email">
+            <label for="message">Message</label>
+            <textarea id="message" name="message"></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </div>
+</section>
 {% endblock %}

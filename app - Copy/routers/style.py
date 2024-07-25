@@ -1,0 +1,127 @@
+# app/routers/style.py
+from fastapi import APIRouter, Request, Depends, Form, HTTPException
+from fastapi.templating import Jinja2Templates
+from sqlalchemy.orm import Session
+from app.database import SessionLocal
+from app.openai_utils import analyze_tone_and_vocabulary, analyze_sentence_structure_and_punctuation, analyze_formatting_and_common_themes, synthesize_style_guide, analyze_words_and_phrases
+from fastapi.responses import HTMLResponse
+from app.models import StyleDoc 
+import asyncio
+import markdown
+
+router = APIRouter()
+templates = Jinja2Templates(directory="app/templates")
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+@router.get("/create", response_class=HTMLResponse)
+async def get_create_style(request: Request):
+    return templates.TemplateResponse("create_style.html", {"request": request, "user": request.state.user})
+
+@router.post("/create", response_class=HTMLResponse)
+async def post_create_style(request: Request, db: Session = Depends(get_db), user_text: str = Form(...), name: str = Form(...)):
+    if not user_text:
+        raise HTTPException(status_code=400, detail="Text input is required.")
+    
+    # Analyze the user text
+    tone_vocabulary, tone_vocabulary_tokens_input, tone_vocabulary_tokens_output, tone_vocabulary_tokens_total, tone_vocabulary_time_taken  = await analyze_tone_and_vocabulary(user_text)
+    sentence_structure_punctuation, sentence_structure_punctuation_token_input,  sentence_structure_punctuation_tolken_output,  sentence_structure_punctuation_tokens_total,   sentence_structure_punctuation_time = await analyze_sentence_structure_and_punctuation(user_text)
+    formatting_themes, formatting_themes_tokens_input, formatting_themes_tokens_output, formatting_themes_tokens_total, formatting_themes_time_taken = await analyze_formatting_and_common_themes(user_text)
+    words_and_phrases, words_and_phrases_tokens_input, words_and_phrases_tokens_output, words_and_phrases_tokens_total, words_and_phrases_time_taken  = await analyze_words_and_phrases(user_text)
+    
+    
+    # Synthesize the style guide
+    style_guide, style_guide_tokens_input, style_guide_tokens_output, style_guide_tokens_total, style_guide_time_taken = await synthesize_style_guide(tone_vocabulary, sentence_structure_punctuation, formatting_themes, words_and_phrases)
+    
+    # Save the analyzed data to the database
+    style_doc = StyleDoc(
+        user_id=request.state.user.id,  # Assuming you have user information in the request state
+        name=name,
+        document=user_text,
+        tone_vocabulary=tone_vocabulary,
+        tone_vocabulary_tokens_input=tone_vocabulary_tokens_input,
+        tone_vocabulary_tokens_output=tone_vocabulary_tokens_output,
+        tone_vocabulary_tokens_total=tone_vocabulary_tokens_total,
+        tone_vocabulary_time_taken=tone_vocabulary_time_taken,
+        sentence_structure=sentence_structure_punctuation,
+        sentence_structure_tokens_input=sentence_structure_punctuation_token_input,
+        sentence_structure_tokens_output=sentence_structure_punctuation_tolken_output,
+        sentence_structure_tokens_total=sentence_structure_punctuation_tokens_total,
+        sentence_structure_time_taken=sentence_structure_punctuation_time,
+        
+    
+        formatting_themes=formatting_themes,
+        formatting_themes_tokens_input=formatting_themes_tokens_input,
+        formatting_themes_tokens_output=formatting_themes_tokens_output,
+        formatting_themes_tokens_total=formatting_themes_tokens_total,
+        formatting_themes_time_taken=formatting_themes_time_taken,
+        words_and_phrases=words_and_phrases,
+        words_and_phrases_tokens_input=words_and_phrases_tokens_input,
+        words_and_phrases_tokens_output=words_and_phrases_tokens_output,
+        words_and_phrases_tokens_total=words_and_phrases_tokens_total,
+        words_and_phrases_time_taken=words_and_phrases_time_taken,
+        style_guide=style_guide,
+        style_guide_tokens_input=style_guide_tokens_input,
+        style_guide_tokens_output=style_guide_tokens_output,
+        style_guide_tokens_total=style_guide_tokens_total,
+        style_guide_time_taken=style_guide_time_taken,
+    )
+    db.add(style_doc)
+    db.commit()
+    db.refresh(style_doc)
+    
+    # Convert the markdown content to HTML
+    tone_vocabulary_html = markdown.markdown(tone_vocabulary)
+    sentence_structure_punctuation_html = markdown.markdown(sentence_structure_punctuation)
+    formatting_themes_html = markdown.markdown(formatting_themes)
+    words_and_phrases_html = markdown.markdown(words_and_phrases)
+    style_guide_html = markdown.markdown(style_guide)
+    
+    return templates.TemplateResponse("style_guide.html", {
+        "request": request,
+        "tone_vocabulary": tone_vocabulary_html,
+        "sentence_structure_punctuation": sentence_structure_punctuation_html,
+        "formatting_themes": formatting_themes_html,
+        "words_and_phrases": words_and_phrases_html,
+        "style_guide": style_guide_html,
+        "user": request.state.user
+    })
+
+@router.get("/styles", response_class=HTMLResponse)
+async def list_styles(request: Request, db: Session = Depends(get_db)):
+    styles = db.query(StyleDoc).all()
+    return templates.TemplateResponse("list_styles.html", {
+        "request": request,
+        "styles": styles,
+        "user": request.state.user
+    })
+    
+    
+@router.get("/styles/{style_id}", response_class=HTMLResponse)
+async def get_style(request: Request, style_id: int, db: Session = Depends(get_db)):
+    style = db.query(StyleDoc).filter(StyleDoc.id == style_id).first()
+    if not style:
+        raise HTTPException(status_code=404, detail="Style guide not found")
+
+    # Convert the markdown content to HTML
+    tone_vocabulary_html = markdown.markdown(style.tone_vocabulary)
+    sentence_structure_punctuation_html = markdown.markdown(style.sentence_structure)
+    formatting_themes_html = markdown.markdown(style.formatting_themes)
+    words_and_phrases_html = markdown.markdown(style.words_and_phrases)
+    style_guide_html = markdown.markdown(style.style_guide)
+
+    return templates.TemplateResponse("style_detail.html", {
+        "request": request,
+        "style": style,
+        "tone_vocabulary": tone_vocabulary_html,
+        "sentence_structure_punctuation": sentence_structure_punctuation_html,
+        "formatting_themes": formatting_themes_html,
+        "words_and_phrases": words_and_phrases_html,
+        "style_guide": style_guide_html,
+        "user": request.state.user
+    })

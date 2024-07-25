@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write-Right</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/open-props/easings.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">&#9776;</button>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#problem">Why Write-Right?</a></li>
+                    <li><a href="#how-it-works">How it Works</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#vision">Vision</a></li>
+                    <li><a href="#contact">Contact</a></li>
+
+                </ul>
+            </nav>
+            <button class="theme-toggle" id="theme-toggle" title="Toggles light & dark" aria-label="auto"
+                aria-live="polite">
+                <svg class="sun-and-moon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">
+                    <mask class="moon" id="moon-mask">
+                        <rect x="0" y="0" width="100%" height="100%" fill="white" />
+                        <circle cx="24" cy="10" r="6" fill="black" />
+                    </mask>
+                    <circle class="sun" cx="12" cy="12" r="6" mask="url(#moon-mask)" fill="currentColor" />
+                    <g class="sun-beams" stroke="currentColor">
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </g>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div>
+            <h1>Welcome to Write-Right</h1>
+            <p>Unlock the power of AI to emulate *your* unique writing style—or that of <strong>your favorite author</strong>. Simply
+                provide us with writing samples, and our advanced AI will analyze and distill them into a custom writing
+                style tailored just for you.</p>
+            <a href="#how-it-works" class="button primary">Learn More</a>
+        </div>
+    </section>
+
+    <!-- The Problem Section -->
+    <section class="section" id="problem">
+        <br>
+        <h2>Why Do You Need Write-Right?</h2>
+        <div class="grid">
+            <article>
+                <h3>AI-Generated Content Lacks Personality</h3>
+                <p>Ever read something and thought, "This doesn’t sound like me at all"? AI-generated content often
+                    feels
+                    robotic and impersonal. Your unique voice gets lost. Write-Right ensures your content is natural,
+                    engaging, and sounds just like you.</p>
+            </article>
+            <article>
+                <h3>Consistency is Key</h3>
+                <p>Imagine your brand speaking with a unified voice. Consistent content builds trust and recognition.
+                    Write-Right provides a consistent voice across all your content, making your brand instantly
+                    recognizable and trustworthy.</p>
+            </article>
+            <article>
+                <h3>Save Time and Effort</h3>
+                <p>Think about the hours spent rewriting AI-generated text to fit your style. With Write-Right, you get
+                    it right the first time. Save time, reduce frustration, and focus on what truly matters—creating
+                    amazing content.</p>
+            </article>
+        </div>
+    </section>
+
+
+
+    <!-- The Solution Section -->
+    <section class="section" id="how-it-works">
+        <br>
+        <h2>The Solution: Personalized AI Style Guides</h2>
+        <div class="grid">
+            <article>
+                <h3>Step 1: Upload Your Writing Samples</h3>
+                <p>Upload samples that capture your style. Our AI dissects these to understand your unique voice—tone,
+                    vocabulary, sentence structure, and more.</p>
+            </article>
+            <article>
+                <h3>Step 2: AI Analysis</h3>
+                <p>Our AI delves deep, analyzing every nuance of your writing style. The result? A detailed style guide
+                    that's unmistakably you.</p>
+            </article>
+            <article>
+                <h3>Step 3: Generate Perfect Content</h3>
+                <p>Use your personalized style guide to create content that’s authentic, engaging, and sounds just like
+                    you. It's like having a personal ghostwriter!</p>
+            </article>
+            <article>
+                <h3>Step 4: Seamless Integration</h3>
+                <p>Integrate your style guide directly into ChatGPT, custom GPT models, or any AI assistant. Our Chrome
+                    extension makes it effortless to use your style guide across different platforms.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <br>
+        <h2>Features That Set Us Apart</h2>
+        <div class="grid">
+            <article>
+                <h3>AI-Powered Style Matching</h3>
+                <p>Our AI captures your unique writing style with unparalleled accuracy. Your content will always be on
+                    point and true to your voice.</p>
+            </article>
+            <article>
+                <h3>Interactive Dashboard</h3>
+                <p>Fine-tune your style guide with our intuitive dashboard. Adjust tone, vocabulary, sentence structure,
+                    and more to perfection.</p>
+            </article>
+
+            <article>
+                <h3>Seamless Integration</h3>
+                <p>Effortlessly integrate Write-Right with your favorite platforms using our Chrome extension.
+                    Streamline
+                    your workflow and boost productivity.</p>
+            </article>
+            <article>
+                <h3>Comprehensive Feedback System</h3>
+                <p>Capture AI output, associate it with prompts and style guides, and continually improve your content
+                    with A/B testing and feedback.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Customer Testimonials Section -->
+    <section class="section">
+        <br>
+        <h2>What Our Users Say</h2>
+        <div class="grid">
+            <article>
+                <p>"Write-Right has transformed the way I create content. The AI is incredibly accurate and easy to
+                    use."</p>
+                <p>- Jane Doe, Content Creator</p>
+            </article>
+            <article>
+                <p>"The onboarding process was seamless, and the results were amazing. Highly recommend!"</p>
+                <p>- John Smith, Blogger</p>
+            </article>
+            <article>
+                <p>"I love how Write-Right captures my writing style perfectly. It has made content creation so much
+                    easier."</p>
+                <p>- Emily Johnson, Author</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" id="pricing">
+        <br>
+        <h2>Pricing</h2>
+        <div class="grid">
+            <article>
+                <h3>Free</h3>
+                <p>Basic features for free.</p>
+            </article>
+            <article>
+                <h3>Writer</h3>
+                <p>Includes features for writers. Coming Soon! <br> $14.95/month</p>
+            </article>
+            <article>
+                <h3>Pro</h3>
+                <p>Advanced features for professionals. Team use, let your team share styles.  Coming soon! <br>$29.95/month</p>
+            </article>
+            <article>
+                <h3>Enterprise</h3>
+                <p>All features for large businesses. Custom pricing</p>
+            </article>
+        </div>
+        <a href="#pricing" class="button primary">Get Started Free</a>
+        <a href="#contact" class="button secondary">Contact Sales</a>
+    </section>
+
+
+
+    <!-- About Section -->
+    <section class="section" id="vision">
+        <br>
+        <div class="grid">
+
+
+            <article>
+                <h2>The Vision Behind Write-Right</h2>
+                <p>Hi, I'm Michael Andersen, the founder of Write-Right. After decades as an IT consultant for Fortune 500 companies and the federal government, I took a break in 2020 to address some family issues. During this time, I dove into the world of generative AI and realized a glaring issue with AI-written content:</p>
+                <ul>
+                    <li>It lacked style.</li>
+                    <li>It had the same voice/tone, unless you told it to talk like a pirate or some well-known persona, but then only as a caricature.</li>
+                    <li>It didn't sound at all like me.</li>
+                    <li>It didn't sound like anyone I wanted writing for me.</li>
+                    <li>Not bad by any means, but even though you end up rewriting a lot of what AI produces, it is so much easier to do when you are working with text that feels more natural to you.</li>
+                </ul>
+                <p>
+                    Armed with expertise in building systems for demanding clients, I created Write-Right to bridge this gap and bring your unique voice to life. Some day, you will probably be able to have AI write any way you want, but for now, Write-Right is the best way to get that. Additionally, I wanted a central place to keep all my prompts, a way to keep notes on which prompts worked well, which needed adjustments, and which ones go together as a set. Write-Right offers all of this, making it easier for you to manage and optimize your AI-generated content.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <br>
+        <div class="grid">
+            <article>
+                <h2>Stay Updated!</h2>
+                <p>Want to be the first to know when Write-Right launches? Enter your details below to join our notification list and receive updates straight to your inbox.</p>
+                <form action="https://formspree.io/f/xgvwoykp" method="POST" class="contact-form">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name">
+                    
+                    <label for="email">Your email</label>
+                    <input type="email" id="email" name="email" required>
+                    
+                    <label for="message">Your message (optional)</label>
+                    <textarea id="message" name="message"></textarea>
+                    
+                    <button type="submit">Notify Me!</button>
+                </form>
+            </article>
+        </div>
+    </section>
+    
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Write-Right. All rights reserved.</p>
+            <nav>
+                <ul>
+                    <li><a href="#">Terms and Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Generated Style Guide</h1>
+
+<h2>Tone and Vocabulary</h2>
+<div>{{ tone_vocabulary | safe }}</div>
+
+<h2>Sentence Structure and Punctuation</h2>
+<div>{{ sentence_structure_punctuation | safe }}</div>
+
+<h2>Formatting and Common Themes</h2>
+<div>{{ formatting_themes | safe }}</div>
+
+<h2>Frequent words and phrases</h2>
+<div>{{ words_and_phrases | safe }}</div>
+
+<h2>Style Guide</h2>
+<div>{{ style_guide | safe }}</div>
+
+<a href="/style/create" class="button">Create Another Style Guide</a>
+{% endblock %}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <style>
+        .active {
+            font-weight: bold;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="container">
+        <hgroup>
+            <h1>Write-Right</h1>
+            <p>Your writing assistant</p>
+        </hgroup>
+        <nav>
+            <ul>
+                <li><a href="/" class="">Home</a></li>
+                <li><a href="/about" class="">About</a></li>
+                <li><a href="/contact" class="">Contact</a></li>
+                <li><a href="/auth/profile" class="">Profile</a></li>
+                <li><a href="/dashboard" class="">Dashboard</a></li>
+                <li><a href="/writing/upload" class="">Upload Writing Samples</a></li>
+                <li><a href="/style/create" class="">Create Style Guide</a></li>
+                <li><a href="/style/styles" class="">List Style Guides</a></li> <!-- Add this line -->
+                <li><a href="/test/test" class="">Test Style Guide</a></li>
+                <li><a href="/auth/logout">Logout</a></li>
+                <li>
+                    <details role="list">
+                        <summary aria-haspopup="listbox" role="button" class="secondary">Theme</summary>
+                        <ul role="listbox">
+                            <li><a href="#" data-theme-switcher="auto">Auto</a></li>
+                            <li><a href="#" data-theme-switcher="light">Light</a></li>
+                            <li><a href="#" data-theme-switcher="dark">Dark</a></li>
+                        </ul>
+                    </details>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <!-- ./ Header -->
+
+    <!-- Main -->
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <!-- ./ Main -->
+
+    <!-- Footer -->
+    <footer class="container">
+        <small>
+            Built with things and stuff
+        </small>
+    </footer>
+    <!-- ./ Footer -->
+
+    <!-- Minimal theme switcher -->
+    <script src="/static/js/minimal_theme_switcher.js"></script>
+    <!-- Modal -->
+    <script src="/static/js/modal.js"></script>
+</body>
+</html>

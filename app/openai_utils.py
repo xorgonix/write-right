@@ -7,22 +7,32 @@ from dotenv import load_dotenv
 import asyncio
 
 # Load environment variables from .env file
-load_dotenv()
+def load_env_vars():
+    load_dotenv()
+    print("Loading environment variables...")
+    print(f"OPENAI_API_KEY: {os.getenv('OPENAI_API_KEY')}")
+
+# Load environment variables
+load_env_vars()
 
 # Set up logging
 logging.basicConfig(level=logging.INFO)
 
-# Set your OpenAI API key
-api_key = os.getenv("OPENAI_API_KEY")
+# Function to get API key
+def get_api_key():
+    load_env_vars()  # Reload environment variables
+    return os.getenv("OPENAI_API_KEY")
 
 # Initialize OpenAI client
+api_key = get_api_key()
+print(f"API Key: {api_key}")
+
 client = AsyncOpenAI(api_key=api_key)
 
-async def analyze_text(messages, model="gpt-4o", temperature=0.7, max_tokens=1000, frequency_penalty=0, presence_penalty=0):
+async def analyze_text(messages, model="gpt-4o-mini", temperature=0.7, max_tokens=1000, frequency_penalty=0, presence_penalty=0):
     start_time = time.time()
-    model="gpt-4o"
     print("Analyzing text...")
-    print(f"using model: {model}")
+    print(f"Using model: {model}")
     response = await client.chat.completions.create(
         model=model,
         messages=messages,
@@ -41,7 +51,7 @@ async def analyze_text(messages, model="gpt-4o", temperature=0.7, max_tokens=100
 
     return content, tokens_input, tokens_output, tokens_total, time_taken
 
-async def analyze_tone_and_vocabulary(text, model="gpt-4o"):
+async def analyze_tone_and_vocabulary(text, model="gpt-4o-mini"):
     print("Analyzing tone and vocabulary...")
     messages = [
         {
@@ -66,7 +76,7 @@ async def analyze_tone_and_vocabulary(text, model="gpt-4o"):
     ]
     return await analyze_text(messages, model, temperature=0.5, max_tokens=1000)
 
-async def analyze_sentence_structure_and_punctuation(text, model="gpt-4o"):
+async def analyze_sentence_structure_and_punctuation(text, model="gpt-4o-mini"):
     print("Analyzing sentence structure and punctuation...")
     messages = [
         {
@@ -93,7 +103,7 @@ async def analyze_sentence_structure_and_punctuation(text, model="gpt-4o"):
     ]
     return await analyze_text(messages, model, temperature=0.5, max_tokens=1000)
 
-async def analyze_formatting_and_common_themes(text, model="gpt-4o"):
+async def analyze_formatting_and_common_themes(text, model="gpt-4o-mini"):
     print("Analyzing formatting and common themes...")
     messages = [
         {
@@ -124,12 +134,12 @@ async def analyze_formatting_and_common_themes(text, model="gpt-4o"):
     ]
     return await analyze_text(messages, model, temperature=0.5, max_tokens=1000)
 
-async def analyze_words_and_phrases(text, model="gpt-4o"):
-    print("Analyzing words_and_phrases...")
+async def analyze_words_and_phrases(text, model="gpt-4o-mini"):
+    print("Analyzing words and phrases...")
     messages = [
         {
             "role": "system",
-            "content": "You are an assistant that analyzes text for formatting and common themes and is very good at it."
+            "content": "You are an assistant that analyzes text for frequently used words and phrases and is very good at it."
         },
         {
             "role": "user",
@@ -141,7 +151,7 @@ async def analyze_words_and_phrases(text, model="gpt-4o"):
 
             Your analysis should include:
             - frequently used words and phrases:
-            - consistant used of particular words or phrases:
+            - consistent use of particular words or phrases:
             - Comprehensive Summary:
             
             """
@@ -149,17 +159,13 @@ async def analyze_words_and_phrases(text, model="gpt-4o"):
     ]
     return await analyze_text(messages, model, temperature=0.5, max_tokens=1000)
 
-
-
-async def synthesize_style_guide(tone_vocabulary, sentence_structure_punctuation, formatting_themes, analyze_words_and_phrases, model="gpt-4o"):
+async def synthesize_style_guide(tone_vocabulary, sentence_structure_punctuation, formatting_themes, analyze_words_and_phrases, model="gpt-4o-mini"):
     print("Synthesizing style guide...")
     
-    # Safely access splitlines
     tone_lines = tone_vocabulary.splitlines()
     sentence_lines = sentence_structure_punctuation.splitlines()
     formatting_lines = formatting_themes.splitlines()
     words_and_phrases_lines = analyze_words_and_phrases.splitlines()
-    
 
     print("1=====================================================================================================")
     print("Tone and Vocabulary Analysis:")

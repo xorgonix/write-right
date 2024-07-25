@@ -1,0 +1,65 @@
+/* styles.css */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 10px 0;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+}
+
+main {
+    padding: 20px;
+    text-align: center;
+}
+/* Custom styles for Write Right */
+.hero {
+    text-align: center;
+    padding: 4rem 0;
+    background-color: var(--primary);
+    color: #fff;
+}
+
+.features, .how-it-works, .testimonials {
+    margin: 2rem 0;
+    text-align: center;
+}
+
+.features .grid, .testimonials blockquote {
+    display: flex;
+    justify-content: space-around;
+}
+
+.features article, .testimonials blockquote {
+    max-width: 300px;
+    margin: 1rem;
+    padding: 1rem;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+}
+
+blockquote {
+    font-style: italic;
+}
+
+.active {
+    font-weight: bold;
+    text-decoration: underline;
+}
+nav {
+    margin-top: 1rem; /* Adjusting the margin to move the menu higher */
+}
