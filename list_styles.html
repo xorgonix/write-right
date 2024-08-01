@@ -10,6 +10,7 @@
           <th>Name</th>
           <th>Date Created</th>
           <th>Date Updated</th>
+          <th>Update</th>
         </tr>
       </thead>
       <tbody>
@@ -18,6 +19,7 @@
           <td><a href="/style/styles/{{ style.id }}">{{ style.name }}</a></td>
           <td>{{ style.created_at.strftime('%m/%d/%y') }}</td>
           <td>{{ style.updated_at.strftime('%m/%d/%y') }}</td>
+          <td><a href="/style/styles/{{ style.id }}/update">Update</a></td>
         </tr>
         {% endfor %}
       </tbody>

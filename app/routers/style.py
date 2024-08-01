@@ -105,6 +105,30 @@ async def list_styles(request: Request, db: Session = Depends(get_db)):
     })
     
     
+@router.get("/styles/{style_id}", response_class=HTMLResponse)
+async def get_style(request: Request, style_id: int, db: Session = Depends(get_db)):
+    style = db.query(StyleDoc).filter(StyleDoc.id == style_id).first()
+    if not style:
+        raise HTTPException(status_code=404, detail="Style guide not found")
+
+    # Convert the markdown content to HTML
+    tone_vocabulary_html = markdown.markdown(style.tone_vocabulary)
+    sentence_structure_punctuation_html = markdown.markdown(style.sentence_structure)
+    formatting_themes_html = markdown.markdown(style.formatting_themes)
+    words_and_phrases_html = markdown.markdown(style.words_and_phrases)
+    style_guide_html = markdown.markdown(style.style_guide)
+
+    return templates.TemplateResponse("style_detail.html", {
+        "request": request,
+        "style": style,
+        "tone_vocabulary": tone_vocabulary_html,
+        "sentence_structure_punctuation": sentence_structure_punctuation_html,
+        "formatting_themes": formatting_themes_html,
+        "words_and_phrases": words_and_phrases_html,
+        "style_guide": style_guide_html,
+        "user": request.state.user
+    })    
+    
 @router.get("/styles/{style_id}/update", response_class=HTMLResponse)
 async def get_update_style(request: Request, style_id: int, db: Session = Depends(get_db)):
     style = db.query(StyleDoc).filter(StyleDoc.id == style_id).first()

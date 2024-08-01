@@ -1,39 +1,6 @@
 {% extends "base.html" %}
 
-{% block content %}
-<section class="grid">
-  <article>
-    <h1>Update Style Guide</h1>
-    <form method="POST" action="{{ url_for('save_style', style_id=style.id) }}">
-      <label for="name">Name:</label>
-      <input type="text" id="name" name="name" value="{{ style.name }}" required>
-      
-      <label for="document">Document:</label>
-      <textarea id="document" name="document" required>{{ style.document }}</textarea>
-      
-      <label for="tone_vocabulary">Tone Vocabulary:</label>
-      <textarea id="tone_vocabulary" name="tone_vocabulary" required>{{ style.tone_vocabulary }}</textarea>
-      
-      <label for="sentence_structure">Sentence Structure:</label>
-      <textarea id="sentence_structure" name="sentence_structure" required>{{ style.sentence_structure }}</textarea>
-      
-      <label for="formatting_themes">Formatting Themes:</label>
-      <textarea id="formatting_themes" name="formatting_themes" required>{{ style.formatting_themes }}</textarea>
-      
-      <label for="words_and_phrases">Words and Phrases:</label>
-      <textarea id="words_and_phrases" name="words_and_phrases" required>{{ style.words_and_phrases }}</textarea>
-      
-      <label for="style_guide">Style Guide:</label>
-      <textarea id="style_guide" name="style_guide" required>{{ style.style_guide }}</textarea>
-      
-      <button type="submit">Save</button>
-    </form>
-  </article>
-</section>
-{% endblock %}
-{% extends "base.html" %}
-
-{% block content %}
+{% block content %} 
 <section class="grid">
   <article>
     <h1>Update Style Guide</h1>
