@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="grid">
+  <article>
+    <h1>Update Style Guide</h1>
+    <form method="post" action="/style/styles/{{ style.id }}/update">
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" value="{{ style.name }}" required>
+      
+      <label for="document">Document:</label>
+      <textarea id="document" name="document" required>{{ style.document }}</textarea>
+      
+      <button type="submit">Update</button>
+    </form>
+  </article>
+</section>
+{% endblock %}

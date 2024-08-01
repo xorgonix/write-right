@@ -105,7 +105,17 @@ async def list_styles(request: Request, db: Session = Depends(get_db)):
     })
     
     
-@router.get("/styles/{style_id}", response_class=HTMLResponse)
+@router.get("/styles/{style_id}/update", response_class=HTMLResponse)
+async def get_update_style(request: Request, style_id: int, db: Session = Depends(get_db)):
+    style = db.query(StyleDoc).filter(StyleDoc.id == style_id).first()
+    if not style:
+        raise HTTPException(status_code=404, detail="Style guide not found")
+
+    return templates.TemplateResponse("update_styles.html", {
+        "request": request,
+        "style": style,
+        "user": request.state.user
+    })
 async def get_style(request: Request, style_id: int, db: Session = Depends(get_db)):
     style = db.query(StyleDoc).filter(StyleDoc.id == style_id).first()
     if not style:
