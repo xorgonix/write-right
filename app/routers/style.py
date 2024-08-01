@@ -106,7 +106,33 @@ async def list_styles(request: Request, db: Session = Depends(get_db)):
     
     
 @router.get("/styles/{style_id}", response_class=HTMLResponse)
-async def get_style(request: Request, style_id: int, db: Session = Depends(get_db)):
+@router.post("/styles/{style_id}/update", response_class=HTMLResponse)
+async def post_update_style(request: Request, style_id: int, db: Session = Depends(get_db), name: str = Form(...), document: str = Form(...), tone_vocabulary: str = Form(...), sentence_structure: str = Form(...), formatting_themes: str = Form(...), words_and_phrases: str = Form(...), style_guide: str = Form(...)):
+    style = db.query(StyleDoc).filter(StyleDoc.id == style_id).first()
+    if not style:
+        raise HTTPException(status_code=404, detail="Style guide not found")
+
+    style.name = name
+    style.document = document
+    style.tone_vocabulary = tone_vocabulary
+    style.sentence_structure = sentence_structure
+    style.formatting_themes = formatting_themes
+    style.words_and_phrases = words_and_phrases
+    style.style_guide = style_guide
+
+    db.commit()
+    db.refresh(style)
+
+    return templates.TemplateResponse("style_detail.html", {
+        "request": request,
+        "style": style,
+        "tone_vocabulary": markdown.markdown(style.tone_vocabulary),
+        "sentence_structure_punctuation": markdown.markdown(style.sentence_structure),
+        "formatting_themes": markdown.markdown(style.formatting_themes),
+        "words_and_phrases": markdown.markdown(style.words_and_phrases),
+        "style_guide": markdown.markdown(style.style_guide),
+        "user": request.state.user
+    })
     style = db.query(StyleDoc).filter(StyleDoc.id == style_id).first()
     if not style:
         raise HTTPException(status_code=404, detail="Style guide not found")
