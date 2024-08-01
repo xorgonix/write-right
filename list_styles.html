@@ -15,7 +15,7 @@
       <tbody>
         {% for style in styles %}
         <tr>
-          <td><a href="#" class="style-link" data-id="{{ style.id }}">{{ style.name }}</a></td>
+          <td><a href="/style/styles/{{ style.id }}">{{ style.name }}</a></td>
           <td>{{ style.created_at.strftime('%m/%d/%y') }}</td>
           <td>{{ style.updated_at.strftime('%m/%d/%y') }}</td>
         </tr>
