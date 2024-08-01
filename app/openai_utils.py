@@ -6,6 +6,10 @@ import logging
 from dotenv import load_dotenv
 import asyncio
 
+# Set up logging
+logging.basicConfig(level=logging.INFO)
+
+
 # Load environment variables from .env file
 def load_env_vars():
     load_dotenv()
@@ -15,8 +19,6 @@ def load_env_vars():
 # Load environment variables
 load_env_vars()
 
-# Set up logging
-logging.basicConfig(level=logging.INFO)
 
 # Function to get API key
 def get_api_key():
@@ -24,13 +26,15 @@ def get_api_key():
     return os.getenv("OPENAI_API_KEY")
 
 # Initialize OpenAI client
+#api_key ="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"
 api_key = get_api_key()
 print(f"API Key: {api_key}")
 
 client = AsyncOpenAI(api_key=api_key)
 
-async def analyze_text(messages, model="gpt-4o-mini", temperature=0.7, max_tokens=1000, frequency_penalty=0, presence_penalty=0):
+async def analyze_text(messages, model="gpt-4o", temperature=0.7, max_tokens=1000, frequency_penalty=0, presence_penalty=0):
     start_time = time.time()
+    model = "gpt-4o"
     print("Analyzing text...")
     print(f"Using model: {model}")
     response = await client.chat.completions.create(

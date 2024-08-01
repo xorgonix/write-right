@@ -99,3 +99,6 @@ $RECYCLE.BIN/
 # Other
 *.swp
 *.swo
+
+*.db
+.aider*
