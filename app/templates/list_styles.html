@@ -16,8 +16,8 @@
         {% for style in styles %}
         <tr>
           <td><a href="#" class="style-link" data-id="{{ style.id }}">{{ style.name }}</a></td>
-          <td>{{ style.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
-          <td>{{ style.updated_at.strftime('%Y-%m-%d %H:%M') }}</td>
+          <td>{{ style.created_at.strftime('%b %d, %Y %H:%M') }}</td>
+          <td>{{ style.updated_at.strftime('%b %d, %Y %H:%M') }}</td>
         </tr>
         {% endfor %}
       </tbody>
