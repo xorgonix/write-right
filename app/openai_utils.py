@@ -26,7 +26,6 @@ def get_api_key():
     return os.getenv("OPENAI_API_KEY")
 
 # Initialize OpenAI client
-#api_key ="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"
 api_key = get_api_key()
 print(f"API Key: {api_key}")
 
@@ -34,7 +33,7 @@ client = AsyncOpenAI(api_key=api_key)
 
 async def analyze_text(messages, model="gpt-4o", temperature=0.7, max_tokens=1000, frequency_penalty=0, presence_penalty=0):
     start_time = time.time()
-    model = "gpt-4o"
+    model = "gpt-4o-mini"
     print("Analyzing text...")
     print(f"Using model: {model}")
     response = await client.chat.completions.create(
