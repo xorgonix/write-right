@@ -29,6 +29,12 @@
         <nav>
           <ul id="nav-menu">
             <li>
+              <a href="/" class="">
+                <img src="/static/img/stylo-matic_n.png" width=300px  alt="Logo"/>
+              </a>
+            </li>
+
+            <li>
               <a href="/" class="{% if request.path == '/' %}active{% endif %}"
                 >Home</a
               >
@@ -54,13 +60,13 @@
                 >Profile</a
               >
             </li>
-            <li>
+            <!--<li>
               <a
                 href="/dashboard"
                 class="{% if request.path == '/dashboard' %}active{% endif %}"
                 >Dashboard</a
               >
-            </li>
+            </li>-->
             <!--<li><a href="/writing/upload" class="{% if request.path == '/writing/upload' %}active{% endif %}">Upload Writing Samples</a></li>-->
             <li>
               <a
@@ -76,13 +82,13 @@
                 >List Styles</a
               >
             </li>
-            <li>
+            <!--<li>
               <a
                 href="/test/test"
                 class="{% if request.path == '/test/test' %}active{% endif %}"
                 >Test Style</a
               >
-            </li>
+            </li>-->
             <li><a href="/auth/logout">Logout</a></li>
           </ul>
         </nav>

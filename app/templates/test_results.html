@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="grid">
+    <article>
+    <h1>Test Results</h1>
+    <article class="card" style="margin-bottom: 20px;">
+        <div class="card-body">
+            <h2 class="card-title">Prompt Used:</h2>
+            <p>{{ prompt }}</p>
+        </div>
+    </article>
+    
+    <!-- Responsive table container -->
+    <div class="responsive-table">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Style</th>
+                    {% for model in models %}
+                    <th>{{ model }}</th> 
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for style in styles %}
+                <tr>
+                    <td><a href="/style/styles/{{ style.id }}/update">{{ style.name }}</a></td>
+                    {% for model in models %}
+                    <td>{{ results[style.id][model]| safe }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

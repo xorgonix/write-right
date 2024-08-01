@@ -1,0 +1,1666 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="grid"> 
+    <article>
+        <form method="post" action="/style/style/execute_tests">
+          <label for="prompt">Prompt:</label>
+          <div>
+            <button type="button" onclick="populateTextarea(prompt1)">Prompt 1</button>
+            <button type="button" onclick="populateTextarea(prompt2)">Prompt 2</button>
+            <button type="button" onclick="populateTextarea(prompt3)">Prompt 3</button>
+          </div>
+          <textarea id="prompt" name="prompt" required></textarea>
+          <fieldset>
+            <legend>Select models:</legend>
+            <!--<label><input type="checkbox" name="models" value="gpt-3.5">GPT-3.5</label>
+            <label><input type="checkbox" name="models" value="gpt-4">GPT-4</label>-->
+            <label><input type="checkbox" name="models" value="gpt-4o">GPT-4o</label>
+            <label><input type="checkbox" name="models" value="gpt-4o-mini">GPT-4o-mini</label>
+          </fieldset>
+        </article>
+</div>
+<div class="grid"> 
+<article>
+
+    <h3 >Styles:</h3>
+    {% for style in styles %}
+    <h4>{{ style.name }} <small> <a href="/style/styles/{{ style.id }}/update"> Look </a></small> </h4><input type="hidden" name="style_ids" value="{{ style.id }}">
+    {% endfor %}
+  </ul>
+</article>
+</div>
+  <button type="submit">Execute Tests</button>
+
+</form>
+<script>
+    const prompt1 = `write a short story about a a boy, his dog, a row boat and fishing.  use markdown for styling.`;
+    const prompt2 = `In 2022, Elon Musk acquired Twitter for $44 billion. Soon after, he fired 80% of Twitter staff.
+That's upward of 6000 people. This isn't the only case of tech layoffs or layoffs in general.
+Headlines are flooded with news of companies deciding to downsize, stripping people of their livelihood
+and leaving the general population worried if they're next on the chopping block. Along with that, there are a few other interesting predictions.
+Freelance work has increased from 36% of the workforce to 46.6% since 2020.
+The creator economy is projected to double from 250 billion to 480 billion by 2028.
+and through my own research, I found that some prominent figures predict that AGI or artificial general intelligence,
+the thing that everyone is afraid of with AI taking over the world, some predicted by the end of this year and it happening that fast,
+you know, the singularity that increasing exponentially in development. Some other people, prominent figures as well, say that it may take up to two years
+because costs are increasing and development is slowing down. either way, whether we live until we are 500 years old
+or have robots doing our chores in the next four months or ten years, the only solution is to take matters into your own hands.
+That's what you should have been doing in the first place. It's no wonder why people are so worried about being replaced.
+Their skills are becoming outdated. They're on the verge of losing their means to survival. Their family lifestyle, an ability to find new work is on the line.
+things are changing incredibly fast, like this generation is undergoing a more rapid change
+of their technological environment than ever before. Is it really every generation and things like that.
+But this time it's real. And, you know, it's the first time in human history that nobody has any idea
+how the world would look like in 20 years. Today, nobody has any idea what to teach young people.
+That will still be irrelevant in 20 years.
+Understanding these next three things will benefit your future, whether they directly relate to you or not.
+The first point is that the entry level is going extinct. It's becoming harder and harder to get an entry level job.
+It doesn't matter if it's programing or marketing. I can or is very close to being able to perform
+basic, specialized work in most domains. Now, this doesn't necessarily mean that the entry level is leaving.
+It just means that the bar is being raised. What used to be an entry level position is now,
+or will be a junior level or senior level position. The existing workforce will be composed of highly paid
+and highly skilled individuals who have a select few traits. So what traits do these highly skilled individuals
+have that you don't? What do beginners do to make an income nowadays? How do developers writers, marketers, salesmen, designers,
+and other creative and technical workers survive? The second point is that people aren't as educated
+as they think they are. I feel like a quote from my book, the Art of focus puts this pretty well. If you don't create a purpose, you will be assigned one.
+Because only slaves were taught to perform one task for the entirety of their life. They were taught career specific skills like growing wheat,
+herding sheep, or just riding a horse. Our current education system reflects that education of slaves.
+Today, we are taught to be useful workers. We are taught to obey the authority. We are conditioned to get good grades out of fear of punishment.
+A free man. On the other hand, is expected to have a purpose and do whatever it takes to achieve it.
+They're expected to learn many things throughout their life because goals aren't static.
+They change. They evolve as you do, as you learn, and you gain experience. It doesn't make sense to have one goal
+or a hierarchy of goals of go to school, get a job, retire at 65. Since the day you're born.
+To have that goal is just weird because that's not how life works. Things change. You change. Hopefully.
+A purpose is a goal that has a positive impact on others. Most people don't choose their own goals.
+They are programed at a young age to have an employee mindset, to do what they're told and only learn in that narrow domain.
+We'll discuss the problems with this very soon. A goal implies knowledge and skills that must be learned to solve problems
+that prevent you from achieving the goal. If you don't choose your own goal, you do not choose what you learn or what problems you solve.
+your mind remains narrow by default because the goal is narrow. Your destiny is decided for you
+because the only potential you know is the one you were assigned. So what do we learn
+and how do we protect ourselves against the dangers of AI? Point number three is that the future of work belongs to one person.
+Businesses. there are almost 7 billion people on this planet. Someday, I hope there will be almost 7 billion companies.
+A business is a legal structure that allows you to one build what you want to solve valuable problems,
+and three profit from both. Why am I telling you this? Because I'm tired of people thinking that business or entrepreneurship is reserved
+for people with startup capital, or just a certain personality or set of traits. What they don't understand is that traits are programed,
+they're trained, their condition. You can develop any trait you want. You're probably not an introvert. You're just in a culture
+that would lead to you thinking that you're an introvert. Even then, entrepreneurship is a great path for an introvert
+because you don't have to deal with people. Most of the time, you just build in your room and talk to people online. Of course, there's nuance to that.
+For all I'm concerned, stop thinking of building an independent income for yourself as building a business
+or becoming an entrepreneur. If that doesn't resonate with you, just think of it as becoming valuable,
+packaging up that value and engaging in value exchange. Because that's the one thing
+that's been around since the caveman days. Value exchange. Whether it's labeled as entrepreneurship or business
+giving and receiving, that's what it is. That's how you make an income. You have to give or contribute something to someone who determines
+your value outside of the labor theory of value, which is labor theory of value is your work is worth this much per hour.
+You're going to get that at a job, and it's going to get you stuck in there. It's not going to allow you to evolve and increase your income
+by whatever you see fit, and how valuable you become. Social media, the creator economy and technology have allowed a singular person
+to attract and monetize an audience, a distribution channel. This isn't a new fad business model.
+This is the reality of the modern world. Social media isn't just an app on your phone. It's integrated into your everyday life.
+It would be very difficult to survive without it, or at least in this general society. Without it,
+you can go live in the woods, but that's not as spiritually noble as you think it is, just cutting yourself off
+from any form of responsibility in the world. You can be both spiritual and make money and contribute
+to other people in an ethical way. We still have a lot to discuss. And I'm sure you have many questions on, like, one person business.
+Are you serious? That's the future of work. But I feel like I'll be able to convince you. I feel like the rest of the video
+and just the actionable steps at the end about how to actually do it, will help. And it's something
+you can start with $0 to your name, so there's not really a risk. And if you start and fail,
+at least you come out with a few extra skills that benefit your future. So here's what you're going to learn in the coming sections one.
+How becoming a deep generalist will futureproof yourself. Two what skills you must learn to make a living with any interest or passion
+you have, and how to learn them fast. Three why is isn't as special as you think it is, and will only replace those who deserve to be replaced.
+Four how to turn yourself into a one person business so you can take matters into your own hands. And five
+how to go from 0 to 100 K to $1 million while working an average of four hours a day. Doing what you want.
+None of this would be possible at any other point in history. Welcome to the future of work.
+traditional education and hyper specialization is a way to make people subservient to the dominant paradigm or system.
+Study the generalized principles of nature and be a deep generalist. Daniel Berger.
+I want to introduce you to a certified genius, philosopher and innovator. He designed the geodesic dome,
+which revolutionized architectural design. By being incredibly stable while also being lightweight.
+His name is Buckminster Fuller in his book Operating Manual for Spaceship Earth. He illustrates a metaphor about the great pirates.
+The great pirates were just that pirates who understood many things like geography, celestial navigation, biology,
+the men on their ship, the ship itself, history and science as those were necessary topics to succeed in trade and dominion.
+The men they brought to work on their ship were stupid on purpose. The pirates didn't want them to understand their strategies
+and contrive to overtake them and their wealth. They were expected to follow orders without question, and they did.
+Pirates had global knowledge as they could sail to different lands. They were generalists. the rulers of the land, knew only about their land
+and what the pirates told them. And the pirates can lie. They were specialists, the rulers of the land.
+This gave the pirates great power and made the land rulers rely on them for trade and knowledge.
+The pirates influenced the land rulers to give prestigious roles to the brightest minds in their kingdom,
+as a way to keep them narrow minded. They would give the Bright minds roles like Royal historian or treasurer.
+So they spend their days studying that singular niche, rendering themselves only useful to the land rulers
+and the pirates. Like the men on the pirates ships. This prevented the bright minds of the land from overtaking the pirates
+because they were specialists, not generalists. The bright minds were happy with the prestige. The land rulers were happy with having smart people serve them.
+The pirates were happy with having control over both across multiple lands. The lesson schools were created
+to enslave the brightest minds by promising the prestige of specialization. That way they remain narrow minded,
+didn't choose their own purpose, and therefore didn't learn multiple interests and skills that would allow them to overthrow
+those who assigned their purpose. Now, while this is just a metaphor, it illustrates a very important point.
+It illustrates why specialization is still highly encouraged, whether it's a conspiracy theory or not, of like,
+oh, schools want you to remain dumb. That's just a byproduct of the schools. people don't like competition.
+People don't want others to do better than them or outshine them. They don't want you to outshine the master.
+So this explains why high paying jobs are the first thing on students, or just young people's minds
+when they're first getting ready to go out into the world. Their first goal results in a narrow, dumb mind.
+In less and less. They go to school, but they also study outside of it. They self educate and pursue curiosity.
+So the point is that most people are just programed to be replaced. Most people just did what they were told throughout their childhood
+and that's okay. That's a very common thing. But you need the awareness of someone telling you, hey, there's a better way to go about things in order for you
+to see the opportunity and actually make the change. So that's what we're here to do today. So please proceed with an open mind.
+let's learn how to reverse the damage that's already been done. Do it all. Become a writer, designer, marketer,
+filmmaker, bodybuilder, runner, or whatever your curiosity desires. the internet, gave the individual
+the power to learn almost anything fast, and get results from diverse interests. You are living through the Second Renaissance.
+The difference between an animal and human is that animals specialize or niche down to survive.
+The problem is that over specialization leads to extinction in certain species, like a long beak.
+Bird that can reach fish in shallow waters so they stay in that environment. Then they breed and the longest beaks survive, but the beaks become
+so heavy that they can't fly, and the children's beaks become so small that there isn't any food left for them.
+On the other hand, humans build tools to make up for their shortcomings. In the past, we learned to throw spears so we could eat.
+Today we learn to text our social circle on our phone. So we aren't seen as outcast. All technological advancement around
+you was a hedge against the extinction of the human race. In other words, humans are generalists that solve problems
+that prevent our extinction. We don't niche down, resulting in extinction. And yes, we're going to apply this to business soon.
+With starting a business or just choosing a niche to go into in the future. A question there. Are you building something valuable to prevent your replacement?
+or are you content with a single skill as a cog in someone else's machine awaiting extinction? Humans are natural generalists.
+This is what we do. We thrive at an overlapping intersection of interests and skills.
+That allow us to adapt to most niches or most opportunities by building tools, acquiring new knowledge and learning new skills.
+I want to tell you exactly what to learn in order to become a generalist. What I'm about to share with you
+is a stack of skills, from big picture to technical details. That will allow you to think for yourself, make better decisions.
+And secure your future. Now, someone who I really love learning from and just reading on Twitter is Devin Erickson,
+and he's talked a lot about the seven liberal arts or as he coined them, the seven Liberating Arts,
+because that's what they're supposed to be. The liberal arts are liberating arts. What's taught in liberal arts school are not liberating.
+So these seven liberating arts are logic. How to derive truth from known facts.
+Statistics, how to understand the implications of data, rhetoric, how to persuade and spot persuasion tactics.
+Research how to gather information on an unknown subject. Practical psychology how to discern and understand
+the true motives of others. Investment how to manage and grow existing assets. Agency how to make decisions about what course to pursue
+and proactively take action to pursue it. If you want to learn these skills. You must hold them in your mind
+as you dive into the unknown or as you take a new path. Because you don't just learn something by reading it,
+you hold it in your mind and you let new experiences in the chaos of the unknown
+bring that clarity to your mind and allow you to practice those skills in real time.
+So if you prepare yourself with these things top of mind in these, slowly just become part of who you are and your identity
+and what you do. Whatever technical skills or skills that won't be relevant
+in 20 years, or the skills that are relevant in 20 years, you'll be able to learn them fast and you'll be able to get results with them fast
+because you have the underlying traits that make those skills successful. So to learn the liberating arts, here is exactly what I learned.
+Think of these next skills as vessels for learning the softer skills that we just talked about.
+First is marketing and sales. Because if you don't know how to attract and persuade, you will never get what you want in.
+Your only option will be for an employer or the government to give it to you. This covers rhetoric in psychology.
+Too, is writing and thinking the ability to communicate the value in your unique mind? The foundation of getting in front of other people.
+This covers logic and research. Three is entrepreneurship the process of taking my future into my own hands,
+hunting for my survival, and building products that I want to see in the world that others care about. This covers statistics, agency and investment.
+Entrepreneurship may not be a skill, but it is a meta skill. Because it teaches you how to be high agency
+and how to solve problems. How to create a solution to those problems and sell the solution. And along the way,
+you cultivate the traits that make you unemployable or irreplaceable. Because what I mean by unemployable
+is that you just could never go back to being employed, because it doesn't make sense, because you can make more on your own.
+You can control your lifestyle on your own. It's all a skill. It's not luck. It's not like these entrepreneurs are just like, oh, yep,
+I know exactly what to do. No, they practice it and they fail and they learn something that you don't really get at a job outside
+of a narrow boundary of the context of the work you're working on with this specific skill. Now, the thing here is, is that nobody can teach you
+how to write, think, market or sell or how to do these skills. The good thing about that
+is that they can only show you how they do it. I can only show you how I write, or how I market or how I sell.
+And that's completely different from other people. And that's a great thing because you can study multiple perspectives, practice them all, and create your own way.
+That means if you want to learn these skills, if you want to learn any skill, then you have to embrace a self-experimentation mindset.
+You can't just watch tutorials all day. That's not how learning works. So your job is to research processes that others have found success
+with. Read books. Use Google search. Binge watch YouTube tutorials. Self-education must become a daily 30 to 60 minute habit.
+This isn't optional. Experiment with various techniques. Implement the processes you learn and attempt to get results.
+Identify patterns and principles. Note the similarities between each and double down on them. Create your own process.
+Tailor what you learn to your unique lifestyle and situation. Contribute to true education by passing it down.
+Give people education that can't be taught in schools with a fundamental grounding in critical thinking. With entrepreneurship as your vessel.
+You set the scene for true education and sovereignty. Because true education is about discovery, not memorization.
+You have to dive into the unknown. Discover makes sense of the world, its sense making its clarity.
+It's not being told or forced to learn something that you don't care about. That serves a goal that you didn't choose to pursue.
+So with these these futureproof skills that I've personally learned in that I think are a great option for most people
+because they're evergreen, is marketing and sales writing and thinking entrepreneurship.
+So with writing and thinking, you attract like minded people with marketing and sales. You persuade them.
+With marketing and sales, you understand the minds of your customer so that you can solve your own problems
+and create a solution for them that they will benefit from. You're not just creating a product to sell and steal money.
+It's a mutual exchange of value. Then you persuade, not force or deceive as to
+why your option is potentially better and if it's not a better option. That doesn't make it a scam.
+That makes it a product that you need to improve or it's not going to survive. That's the beautiful thing about this is that you have to improve.
+So if you're looking for the lazy way out, then yes, go work and do the replaceable task and get replaced
+and then get stuck in that cycle. That doesn't sound anywhere near as fun as just improving yourself and enjoying the challenge that life presents.
+So now that we have a foundation of future proof skills, now we need to adapt to the times because I can say, oh, do
+marketing and sales, do writing and thinking and do entrepreneurship. But like, what do you do? That's where technical know
+how or technical skills come into play in this modern environment. What do you need to learn that is relevant right now?
+This is what people are so worried about, because they don't have the previous futureproof skills
+that allow them to adapt and learn the technical skills of the time. So this is what's relevant right now,
+but it may not be relevant in the future, but you need to be able to adapt. In this digital renaissance environment that we're in.
+This means that the technical skills are social media. So building a name for yourself as your storefront for the value
+you create the command center for your business content. So writing, design or video to educate, entertain
+and inspire people to see your value to attract people. So you actually have an audience that wants to buy your stuff.
+Because if they don't buy your stuff, then you don't make an income. Simple. Email marketing. So newsletters or sequences to nurture the audience
+you acquire visual design so illustrating the vibe of your brand to spark emotion in your viewers. Or something like funnel building, which is a bit more esoteric.
+But what that means is just like the intersections of landing pages, websites,
+and how you fuel them with the audience that you've acquired or content or email. So where you're sending people,
+you attract them with social media, you get them onto your newsletter, then you send them to a landing page. Then they purchase the products.
+Then you talk to them about buying a service from you. You need to understand the
+ecosystem. The other thing is that the requirements to learn these skills are going to change. As AI shakes the industry, they're going to be easier to learn
+because AI is going to be able to do these specialized tasks faster. We'll talk about how AI comes into this.
+Soon. I think you'll be surprised. But now the questions that you're asking are what do I write about? What do I market and sell?
+What do I email design or leverage technical skills with The interest. You can't help but tell others about the books.
+You can't pull yourself away from the ideas that flood your search history. The projects you dream of building but can't seem to find.
+Excuse me. Make the time to build. And if you want my systems for writing, building an audience,
+building a product, creating your life's work, etc.. Discovering your life's work. Or even if you don't care about the concept of a life's work,
+just creative work. Go to the then khou.com. There's the two hour writer course and mentor monetization course.
+Both there. You are the most profitable niche. The creator economy, not to be confused with the influencer economy, is characterized
+by individuals who pursue their interests and document their knowledge. Creators attract people to their vision, their story, their goals.
+I is not curious. You must give it the context of a vision, story or goal to work curiosity and journalism, or your edge
+in attracting like minded people who have problems you've solved in your life. The thing here, with writing content,
+or you being the niche and attracting people to you because the way you attract an audience to your business nowadays,
+if you're online, is there's a few different options. There's paid ads, which if we're going the route
+of not having startup money or doing it from $0 or just having a more potent way of doing it,
+then social media content and growing on social media. Other than that, there's SEO and other things, but social media
+in general, building an audience under your personal brand is the most profitable, the most trustworthy.
+Like with content and such, you don't need to worry so much about sales calls and how optimize your landing pages are and things like that.
+You just talk to your audience, people like who you are, and then you can build whatever you want. Nobody wants to follow a glorified search engine
+that just talks about the same thing all the time. And many creators tell me they're afraid to branch out into new interests.
+Because they have trouble seeing how that will work. All you have to do is look at everyone you follow. Are they talking about one thing?
+Some will say yes, but are they really? Or are they talking about their opinions, their interests, their beliefs? What are they posting to their story?
+If they talk about fitness, are they only talking about fitness, or are they talking about family life and maybe what they learned as a dad?
+They're talking about everything, and you think they're in one singular niche when they're not because they're human.
+So the question is that if you're talking about all these different interests, it's like, well, what do I sell? And we'll talk about that soon,
+because that sparks a whole nother discussion is like, how do you monetize? What are the actionable steps? We have stuff to cover.
+You don't find a profitable niche. You create a profitable niche through persuasion.
+You write persuasive arguments for why your interests benefit others lives. You sell a product that aligns with that interest.
+You deliver both through technical skills like social media, email and design. if you understood the futureproof skills
+and therefore human nature, you would understand that you can control the perception of your interests. Interest is generated.
+Interest is programed. You're interested in specific things because of how you were raised in the information you were exposed to.
+You're interested in them for a reason. That means others can become interested in them. With well-placed writing on social media.
+This has happened to you before. Go scroll the timeline and tell me something doesn't persuade you to change your behavior.
+Like if you have a weight problem and the right post about fitness comes onto your page.
+If you weren't interested in fitness before, now you're interested in it. You generate interest by targeting problems
+people are facing in their lives and introducing them to potential solutions that you've done yourself.
+And the other thing is that you spend your time, attention, and money on your interests. That means other people are going to do it too.
+If you are the one showing the interests or teaching about the interests, free people don't niche down.
+Let's do a thought experiment. You're an entrepreneur, not an employee. You have multiple products you want to build in your lifetime.
+Either before retirement or before death. Because you found that retirement is an illusion and rest loses meaning without work.
+And if we never worked, we'd be miserable because we'd eventually crave to work on something.
+the problem with that now is that we just work on the wrong things. So we hate work, or we don't take enough rest,
+so we don't crave work enough. So in order to build those products, the ones you want to build in your lifetime,
+You need a brand with a mission, vision and philosophy for their ideal customer writing, speaking
+ads, video designs and emails to attract and nurture customers. A persuasive marketing message
+that helps you stand out from the rest. A product that continues to iterate based on feedback and more repeated across all products
+you plan to build. The common question that people ask on social media right now. Goes like this. Will writers be replaced?
+If I can write a landing page or term paper, will coders be replaced if I can build an app?
+And the answer is yes, some of them, if they aren't in control of the vision. Computers are hyper specialists.
+Humans are deep generalists. A great combo, but not too effective on their own. Computers will only replace those who deserve to be replaced.
+I can help you write the term paper. Create the design or edit the video faster.
+Which gives more power to the individual using the AI. And that's what's created the ability for one person businesses to make $10 million a year.
+There are many people who have done this. But the thing is, is that there still has to be an individual orchestrating the path toward
+the vision. There still has to be the creator using the AI in all aspects of the business or the business, using the
+AI in all aspects of the business, replacing the people working for it to achieve the vision of that company.
+The fundamental misunderstanding with people worried about replacement is that there will always be problems to solve.
+You don't know how to hunt. You're trapped in a repetitive string of known tasks assigned by someone else.
+It's obvious why you were a prime candidate for replacement. You don't grow or evolve. There's no novelty, no iteration, and no building
+toward a vision that exposes you to solvable problems that can't be found when you are at a standstill.
+If you rely on someone else to give you a problem to solve, you will be replaced. You need agency, creativity, and a purpose.
+I can write a book, but that book is only valuable if it's marketed to distributed to.
+And written for an audience that perceives that book is valuable because of persuasion, Try to have I write a bestseller for you,
+and I'll wait a long time for you to do that, because it can't. Why? Because a bestseller is not just about the writing, the the.
+I can write the book, But what about the hooks or the connections to companies? Or the brands and creators with distribution for that book, or
+executing a marketing strategy on Amazon or getting it into bookstores? And that's just the tip of the iceberg
+when it comes to a bestseller. It's not just about the writing, even though you think it is. So in the meantime, what you can do is learn AI
+and use it to get out of your work faster so you can start working for yourself. And now I already know what you're going to ask
+is, what do I work on to get out?
+If you've solved the problem in your life, you're qualified to start a business, not just any business in education.
+Business as one person with zero startup costs, with the knowledge you already have in your head, regardless of experience level.
+Most people try to build a startup or just have some crazy business idea. After a night of drinking with their friends.
+They think their idea will change the world, but they're usually delusional because they don't have any prior business experience.
+If you had the idea with zero experience, meaning that your mind is limited in the ideas that you can have.
+Or you haven't built anything that leads to better ideas. Then I can almost guarantee that someone has already tried and failed with it.
+And I'm talking about like, new ideas, like revolutionary ideas. There's a reason that people, and specifically creators
+are making millions. Solving fitness, productivity, career. Money. Relationships and lifestyle problems.
+Because every person has them. Because I can help with the dissemination of tools and knowledge.
+But it can't actually change the behavior of an individual. It can't actually solve a human problem, an actualization problem.
+That's what we're going into in actualization or a purpose or a meaning economy. And the majority of that is built on education.
+The reason those problems productivity, fitness, etc., etc., mental health are so prevalent
+is because people can't enjoy life with those problems and that's at the base of anything else.
+They can't do anything well if they don't enjoy life. So what better and more profitable problem
+is there to solve than when you experience every day? Now of course we're going to talk about this, but it's like, okay,
+well there's enough information out there on this. And if you know what education is
+or if you have self-awareness on how you become educated, you know that is just not true. You understand
+that people learn best from people that they actually relate to. So in terms of you are the niche and attracting people to you,
+the reason you're doing that and the reason why everyone can do this and can be a teacher to those under them who then grow and evolve.
+It's a natural hierarchy. You can see that this is needed because certain people learn best from certain people.
+Usually people with very similar personalities. Some people aren't going to learn this information that I'm teaching good from me.
+It's just not going to stick with them. Because of my talking and teaching style. People say I'm robotic and emotionless and sure I am, but
+I love listening to like, stoic philosophers and that's what gets through to me. Or harsh advice. Some people don't jive with that,
+and because of that, they're not going to learn this information from me. So they need to learn it from someone else who relates to them better.
+That's the beautiful thing about this one person business is that if you are yourself and you can be yourself,
+then you can productize and monetize yourself. So let's make this whole one person business thing simple.
+Build for yourself, right to yourself. Sell to yourself. There are millions of people with the same interests, problems, and desires,
+and you only need to find a fraction of them. The most profitable niche is you. If you've gotten results in fitness, sell a fitness program.
+If you've gotten results with focus, sell a productivity course. If you've gotten results with a skill. Solid tutorial.
+If you've gotten results with psychology, sell a journaling prompt. If you've gotten results with spirituality, soul meditation, the list goes on and on.
+Now, These products aren't all the same. They're made from experience. Your story. What you found works for you. Key.
+Nobody selling a two workout a week fitness program with his entire intermittent fasting philosophy
+is much different from the bodybuilder who has completely different goals that they're both achieving that they sold different solutions to.
+So you attract people to the goal that you're pursuing because you are the niche and you help people achieve that goal, and people
+are going to be attracted to different people. That's how the creator economy works. another objection is that just Dan, everyone selling an information product nowadays,
+it seems like a scam. Well, I feel like I've already covered this objection with people learning different from different people
+or however you would say that. But I genuinely feel like every single business on this earth should have some form of digital product or education product
+to help align them with what their brand, mission, and values are. To give people some form of meaning since they've lost
+meaning in the other. Ideologies and things like that, like religion and even the school system or government.
+Because that's all being shattered before our eyes. People need more decentralized meaning and purpose in their lives,
+given by individuals who actually pursue their own goals. Think freely and can pass that along with the education
+that they teach, without being dogmatic or ideological about it. Another thing with that is it just shows that you don't understand business 101.
+You don't understand sell what's already selling. These things are profitable for a reason, and the economy favors the profitable.
+So digital products, education, products, people want them because they're helpful. They're not helpful for you because you close your mind instantly and label it a scam.
+And it's no wonder why you stay the same for the rest of your life. Because you don't learn, which is the prerequisite to improving anything.
+the school system is failing, and education is the foundation of humanity. Social media is the new town.
+Square craters are the new Renaissance man. Craters are the decentralized education system. Craters are the new economy.
+Even further, large companies like Ridge. Yes, the wallet company brought Marcus Brownlee a crater with massive distribution as chief creative partner.
+We will only see this continue along with companies bringing up in-house craters. There's a reason companies want their leaders
+to start a personal brand, too. They want to survive five. another thing with me just ranting. Feel free to skip past this part,
+is that you complain about certain skills not being taught in schools, but now that they're taught in public for free, you just complain that they're a scam.
+Please make it make sense. Like, oh, making money should be taught in schools. Are relationships like all the stuff that actually make life
+worth living or that allow you to take control of your own future? Now that they're taught in the new school system called the creator Economy,
+you just labeled them a scam. Like, are you fucking serious? Because they're taught from the only people that can teach them,
+because if they make money or they have good relationships, or they do all of these sovereign things, and the professors or the teachers aren't sovereign,
+why do you want the teachers or professors to teach you when if they had those skills, they wouldn't be a teacher, professor?
+Some of them would out of passion. But you get what I'm saying. so in my eyes, the one person business is for those who value self-reliance, time
+and location freedom. We use social media for building leverage, attracting like minds, and building a name for ourselves from nothing.
+No code, tools and software for digital real estate product hosting. An email list that can't be taken away like social media
+lifestyle designed to create a work schedule that best suits individual, usually 2 to 4 hours of work a day to start, sometimes more.
+If you get into the flow. So now we need to talk about how to actually monetize, how to actually earn an income,
+and what to sell when you're just an absolute beginner. If you've helped your friends or family with any topic that you've ever learned about in your life,
+you have enough experience even more. How do you think you gain experience? I'll tell you one thing you don't gain experience
+without stepping into the arena. You gain experience by practicing your skills in a real world setting. If a freelancer can reach out to get clients with zero experience
+in order to gain experience because that's how you start any business is you don't have experience.
+So you do work to gain experience at a lower cost or for free. Whichever way you want to go with that.
+But in terms of writing or posting content online, people are like, oh, I'm so worried. I don't have any experience.
+It's like, how do you think you gain experience? And it's better to do it that way than to do it as a freelancer.
+I'm not saying the way of doing it as a freelancer is wrong. I'm just saying if a freelancer can reach out, potentially in exchange for money with zero experience
+in order to gain experience, then you can write a social media post online without promising anything.
+It's free content. You can do that without experience so that you can reap the benefits of articulating your thoughts
+in order to expose knowledge gaps, because that's the only way that you're going to learn faster. You're not going to learn
+and gain experience by sitting and reading about things. You're going to gain experience by getting direct feedback and criticism on your work.
+That's the only way is by entering the arena. And if it helps to think of your writing as teaching,
+because that's what it is. And let's say you want to leverage the Protege effect, which is that you learn more, the student learns more.
+I mean, the teacher learns more than the student, where teaching helps you learn more faster.
+It's like when you read a book and then you go and have a conversation with someone like a friend because you're excited about it and you want to share those ideas.
+You don't articulate it very well the first time around, right? But then over time, that's what helps it make sense to you.
+And you slowly get better at something. People that you watch online aren't articulate because they're just magically articulate.
+It's because they've practiced and you don't notice the bad iterations because people don't care about you
+when you are first starting out. When you have zero followers, zero experience, people don't care until you've actually gained the experience
+by doing it over and over again. The other thing here is that I like to think of my Twitter, or just social media in general as my notes.
+I like to share the ideas that I found helpful myself. I like to give myself advice.
+It's like a public journal, right? I don't need to promise certain things like making $5 billion.
+I can just talk about my own experience and the ideas that I found impactful. And I don't think there's anything wrong with that.
+And I don't think you need any experience to share an idea that you found in a book, in your own words. So with that other way,
+let's actually get into the different paths you can take to start monetizing. The first is skill based.
+So this is the typical thing that they tell you to learn. Whether it's learn a skill, teach a skill, sell a skill, you learn one singular skill.
+This can be very good. This is the option that most people take because most common advice is learn a marketable skill for your first thing
+and then sell the marketable skill. And it's like, I like that, that works. You can make money, but that also makes you one dimensional.
+And if your entire brand or business is based around that, then you don't really have a way of pivoting out in the future,
+and then it gets boring. And then you trap yourself in a new 9 to 5, and you can't get out of client work, and it can end up being a disaster.
+But I'm not saying to not start with that. I'm just saying if you do start with it, make it so you can evolve beyond it.
+Do not pigeonhole yourself into one niche where starting a personal brand or a creative brand,
+because that allows you to be you and people like you, and you attract potential clients and etc.
+etc. we'll get into it. But what I mean there is you build a diverse audience, you build a larger audience, and you can gain
+clients through that audience for whatever freelance service you offer. Or you can just go the typical route of, landing
+freelance clients, which is like the manual route of DMs, etc. the reason you're building along with it,
+building an audience along with it, is to land the clients easier because you're providing value in the form of content.
+The clients like you because they see your personality. You're going to land the client over another person
+if you have an audience, and if you are putting out content because they know you're legit. But you're usually going to at the start,
+you're usually going to have to do the same monetization tactics that you would do without an audience.
+So if you want to learn those, check out Digital Economics link in the description. The second path is development based,
+and that's what I'm all about. And I'm sure that's what many of you watching this are all about, because I know you guys have very similar interests as me,
+which is like human potential self-improvement, psychology, metaphysics, philosophy, spirituality, etc..
+So this path, the development path is based around the four eternal markets, which are health, wealth, relationships and happiness.
+These are the eternal markets, the evergreen markets. These are where the problems within them that you solve
+to make money in business will never go away, because every underdeveloped person.
+That's a bad way of saying it. I mean no negative thing when saying underdeveloped person.
+I just mean someone who is new to the space or new to improving their mind body, business spirit. They're they haven't solved the problems in their life
+and they need help with that from someone of a like minded personality. So what I mean by these are evergreen or eternal doesn't mean they're evergreen.
+For the specific person, although they can be because people go through cycles and they need help all the time throughout their life, that's fine.
+That's natural. I'm talking about the people who need to be raised up, and there's people born every day.
+This is just going to be a thing, and I can't solve these problems. They can help you solve them as we talked about.
+But the individual needs to change their behavior and that can only be done.
+Or it can be done by multiple ways, but it can be done best by learning from someone
+who they can relate with, a human who they can connect with. And with that, I genuinely believe that.
+I mean, you can go look this up and watch videos on the topic of the purpose economy or the meaning economy,
+or the human economy or whatever it may be, what comes next once our basic needs are met, thanks to AI solving the basic needs.
+But what's after that? The growth needs mind body, spirit, business improving, actualizing. That's where the money is going to go
+very soon and that's where it's been going, frankly. But the other lines of work are going to be replaced or automated
+except for the highest skilled people in those domains. So the thing with this is that path one only goes after the wealth domain.
+It's still an internal market, but it only goes after the wealth domain. So it's one dimensional by default.
+With path two you quite literally pursue your own goals in life. Brand solve your problems as you are pursuing those goals.
+Can't rent or writing and create a system to help others do the same. Which is your product or service?
+This is how you be yourself, improve yourself and profit off of yourself. This is how you turn yourself into the business.
+And now, of course, the objections that flood everyone's mind during this time is like, But Dan, I've never done this before. I'm not experienced enough.
+And it's like in terms of writing content or attracting people or helping people, you're just helping someone that's one step behind you.
+If you've lost 10 pounds, you're probably going to be the better teacher than the person who is super jacked.
+Trying to help a overweight person lose weight because the person who is just a few steps ahead of them,
+they can relate so much closer to the bodybuilder or the trainer trying to train someone who has never done this in their life.
+They may be able to help, but it's going to be just it's going to feel so awkward for the person being trained in.
+They're not going to want to show up day after day. They want a friend. They want connection to be able to grow along with them.
+And the other thing is, you're not writing content like how I made $1 million in three days. You're writing stuff along the lines of how I plan to make
+$1 million in five years, or you're not saying how I lost. Even if you have zero experience,
+you're not saying how I lost 10 pounds in two months. You're saying, here's my plan to lose 10 pounds in two months until you gain experience
+and then you can start talking about the results that you have. Now path three, which is very much my speed, is both.
+So the skill and the development, because the beautiful thing about a one person business is that you are forced to be a generalist.
+You need to learn any and all of the skills that make a business a success. So what are the benefits of that?
+The benefits are that you learn the skills that allow you to help other businesses for money. So by building your own audience
+and designing your own profile picture and with graphic design and writing your own emails and writing your own content,
+that's three skills alone right there and selling an affiliate product. You don't even need your product to practice marketing and sales.
+You just affiliate for someone else. Like when we have an affiliate program for cortex, a writing app, you can take that.
+Start talking about writing, help us sell it, and through that experience, create your own. If you want to create an app and compete with us, try.
+We encourage you to. We might lose. We might win. Who knows? That's what makes it fun. But even then, you can build your own landing page for it.
+Based on the specific offer, you can learn all of the skills that you need to learn to run a business. And then once you have results in this new domain,
+you can help other businesses do it and start to work your way up the ladder in terms of how much you charge. And other things like soft skills.
+Along with that, if you're a one person business, you need to acquire CEO level traits really quick. You need to learn to say no.
+You need to learn to systemize your work days into 2 to 4 to six hours a day. However long you want to work from that.
+You understand productivity. You understand all of the soft skills that can then be packaged up. You don't have to sell anything related to making money.
+You just sell the traits that allow you to live the lifestyle that you live, which can be your psychology teachings
+or your productivity teachings or anything like that. And of course, this entire time you're practicing writing, because literally you're building on a laptop,
+the only thing that you're doing the entirety of your day is typing on a keyboard. That's writing, especially when you're texting your friends.
+That's writing. You're writing landing pages. You're writing content, you're writing video scripts, you're writing tweets, you're writing emails, you're writing whatever.
+If you want to learn my system for doing that used to our writer, I argue that that is the base, foundational skill that you need to learn.
+Link for that in description. The other thing and how this connects with the development side,
+because it's like, okay, yeah, I learned these skills to build my business. I have marketable skills. I have the wealth domain.
+But what about the development domain? What are you talking about? Once you're building the audience, you're talking about your interests,
+you're talking about health, you're talking about money, potentially wealth. You're talking about relationships, you're talking about happiness.
+So psychology, metaphysics, meaning, purpose, etc. all of those things are how you're building the audience
+and you're sharing what you learn along the way. So this is where they merge is you literally just build your own business
+without expectation of making money, and you set yourself up to make so much money. So literally just by becoming a creator,
+you develop that interest and skill set that allow you to be futureproof and hyper profitable.
+An example of this is just Jose Rosado, who made a full time income selling profile banners when he first started
+and then transitioned into web design and made multiple six figures. It's not way more than that by now, and then transitioned again into digital products.
+Because the one person business model favors your evolution, it favors you starting and doing whatever you want in the future.
+For those who want to do what they want and help the people they can help the most. Traditional branding,
+marketing, content and just offer creation is not really going to help you if you go and learn from someone who's been doing this before.
+The creator economy, or just like kind of outdated advice. It can possibly lead you in the wrong direction. And when I say wrong direction,
+what I mean is something that you don't actually care to do. You're only doing it to make money.
+It's like, hey, learn this business model, learn how to start an agency, learn how to do these things that you don't really care to do,
+but you're going to do it anyways because that's only path, you know, to make money. In my eyes, the personal brand is like a meta
+business model, and it's the most powerful storefront of our times. Think of your personal brand as a digital storefront.
+What I mean by that is when you go and you walk around in your local area, there's physical storefronts, there's physical businesses.
+A personal brand is you online as a business and anyone can find you, anyone.
+If you launch a product, if you launch a product in the physical world, you may have a line out the door and you can only accept credit cards every
+one minute 30s however fast you can get through that line. In the digital world, you launch a product to one way more people.
+Let's say 50 to 100,000 to a million people. And you don't have any time waiting for those credit cards to swipe.
+You just see the notifications come in bing, bing, bing bing bing. Of course, that's optimal later situation, but you can see what I'm getting at here.
+So the traditional business model involves creating a customer avatar. based on someone with a profitable problem that you can solve.
+So the traditional way of doing this is okay, I need to identify a problem and create a solution for it and solve it with my way, the experience model.
+It turns you into the customer avatar. Your experience and story turn you into the niche.
+That way you can solve your own problems, attract people that are on a similar path as you, and help them do the same.
+Another bonus is that you don't have to spend countless hours doing market research to understand what will sell.
+Does that make sense? You pursue a goal, achieve it, talk about it, attract people with that same goal
+and offer them a solution to reach it faster. A product or service. That's how you make an income. You help people you can help the most improve,
+but faster than you did. The first pillar is branding in business. Stop trying to find a problem to solve.
+Instead, understand the goal that people are trying to achieve. Then become an expert at solving the problems that prevent people
+from achieving that goal. Help them get there as fast as possible. That's what they want. Your brand is who you are, what you do
+and what you're doing, or what you're going to achieve. You're attracting people to the vision for your future or what you are achieving in life or what you've already achieved.
+You're attracting people to goals to help them solve the problems that they want solved in their life. Because you have experience helping those people.
+So what goal are you working towards and what goals have you achieved that's going to form the majority of your content?
+The goals that you're working towards are going to form all of the ideas that you have. You can read a book, pick an idea,
+and the way you make it original to you is you think of it through the lens of what you're trying to achieve in life. So if I read something like, oh, you should read more books,
+okay, I'm going to take that. I'm going to think of my goal in life. I want to become smarter. I want to become more articulate.
+So I tack those on and you need to read more books because they make you. They lead to you being intelligent, articulate, etc.
+and I create my own idea for that. That's a bad example, but you can see what I'm leading to there. That was just off the top of my head.
+Pillar number two is content. Because beginners really need to understand that content is king.
+Content matters more than your bio. Content matters more than your profile. Content matters more than your landing page
+or your ability to do well on a sales call. Writing is the most important skill because it gives you so much more slack on other things.
+If you write content and people follow you and they read that content and they trust you and they get on a sales call with you,
+you don't have to be an expert at sales in order for them to sign on with you. But if you don't learn to write
+and you don't write content and you just get people through, like let's say cold email, then you have to be extremely good at sales calls.
+And your closing rate matters a lot, and you need to pay attention to that because people are going to be much more skeptical of you.
+If people already want to buy what you have to offer because they've been following you for three months,
+your sales calls become so easy, you just get on and be like, hey dude, you want to buy? Not that simple. But then they're like, yeah, dude.
+And then you send the invoice, they pay, you're done. That's because your message compounds in people's mind
+content compounds because your message compounds in people's minds. It clicks. Think of when you read a book, right?
+You read a book. You adopt that entire person's worldview. It changes your life. One singular idea.
+And there is like, Holy crap, this makes so much more sense now when people follow you over time, it's like you writing a book to them over that time period.
+And it's has a very similar effect. So the question is, what do you write about? You write about the interest, skills
+and topics that you plan to master, the ones that will help you achieve your goals in a way that is unique to you.
+As I said earlier, and from the tweet above, you're not trying to solve the problem. You're trying to achieve a goal.
+So any idea or any writing or any topic that you have should be framed under the lens of a goal. The way this becomes unique is because if everyone has.
+The goal of living the good life, how are you going to make it a reality? For me,
+that's studying the human mind and philosophy and business and spirituality. For another person, that could be web design and mindset and fitness, and for another,
+that could be automation, marketing and productivity. If you put five people at the bottom of a mountain
+and asked how they would get to the top, they would all draw a different path. then unique combination of these topics or your niche.
+So how do you start writing about these topics? In digital economics? I teach the domain of mastery, so here's the image of it.
+But you have three interests one that makes money, one that excites you, and one development based. Development based is like.
+Philosophy, spirituality, self-improvement, self-actualization, etc. and all of these overlap. These aren't like hard interests.
+And then beyond that, you break them down into the principles of that interest. So the things that really matter
+within that interest, then topics you can write about outside of that, mentors you can study and emulate, connections
+that can be made between them, and then real world problems that they can solve all of those things. So principles,
+topics, mentors, connections those are all ideas that can be filtered through a goal of what
+you want to achieve in life, and then be written to help people achieve the goal. What you're doing with writing I think this is the major click.
+What you're trying to do with writing is create an argument as to why people should go towards a specific goal
+and like how to get there, because that's what you're doing at any given moment. If you're not pushing people along, then your writing doesn't
+really have impact because impact causes movement. So think about that. You're creating an argument.
+So if I'm trying to convince people to live the good life, I need to give them the tools and resources and mindset
+and just ideas to allow them to go and achieve that. And remember that this is more than just business like.
+As you're dissecting and learning about these things, you're improving yourself along the way. So pillar number three is offer.
+This is where we actually get into the monetization because you have a brand so you can attract people. You have content so you can get followers.
+Then you have an offer so you can monetize audience because that's what business is. If you strip it down to exactly what it is,
+it's build an audience, monetize an audience. Doesn't matter if it's your creator or Facebook ads, that's an audience
+as a matter, if it's Instagram, it doesn't matter. Whatever you're building audience, you monetize audience. The thing with this is that no,
+you don't need to start waiting in order to start monetizing. Because I'm tired of hearing that shit. It's just a gatekeeper mindset.
+You don't need to wait. You need something to iterate on. If you don't have a product or service
+that you're selling right now, no matter how bad or how like non experience based it is, if it's just a curation,
+if you're selling 50 of my favorite quotes for $10 in an e-book, do that so at least you can improve on it because your products will suck
+every single first iteration of anything will suck until you improve it,
+because you can only spot problems when there is actually a problem in real life. Otherwise, you're just solving fake problems that don't exist
+and you're still not putting anything out to potentially get paid. So build a product right now. The other thing is that
+you just need to learn what it's like to sell. You need to understand that sales equals survival.
+And if you weren't selling or promoting yourself every single day, you're not going to survive because someone isn't there to give you a paycheck
+every week or every two weeks. You have to do it yourself, and that has to become a habit, and you need to get good at that.
+That's how you survive. So what do you sell? I want to introduce you to the minimum viable offer.
+This is just a different way of me spinning the minimum viable product, but I can make it more specific and applicable to you.
+So the in the AU is either a single skill freelance service that you can sell for 500 to 1000.
+So that's like web design or email marketing or landing page copywriting or something like that,
+and then a single interest or skill consulting, coaching or tutorial service where you can sell a pack of four calls for 500 to $1000.
+And I would kind of always recommend starting off with number two, because one, that usually the people that you're selling to at this level
+like to learn things themselves, and they usually don't have the money or business to really do, like pay for something themselves.
+Like they don't want to buy a website, they want to learn how to build a website. So you can charge them for a one on one service to teach them
+how to build a website. That's what I'm talking about here. And then once you get better at that skill, you can either go on to consult larger companies as well,
+or you can sell the freelance service, or you can just eventually create a digital product so you're higher leverage and you can focus on writing, building the audience.
+And then the product or tutorial sells why you sleep because you have an audience that can feel it. The reason we're going
+the service based route of landing a client is because you don't have an audience yet. The beautiful thing about this is that you can start monetizing immediately.
+You don't need a landing page. You don't need anything really. You just need to DM people ask about their goals, ask what they're interested in.
+Just shift the conversation over to what it is that you sell. Get on a call with them, sell them, or just sell them in the DM.
+You'd be like, hey, I have this program. Maybe you'd benefit from it. Do you want to hear more about it? Boom boom boom, you land the client.
+This isn't a video on landing the client. That's why I'm skipping over things like that. The other thing is that with this,
+you can build out a scalable product from the start. If you do a freelance service where you're doing the work for them, you don't really build a curriculum or product ties along the way.
+You can kind of sorta. But if you're teaching someone, you can build a curriculum based on what you're learning and the feedback that you get,
+and then you can slowly turn that into a product, or you can even decrease the time you spend doing the client work
+for them. Right? So rather than or you can increase the effectiveness of it, you can still do four calls, but the reason you charge more
+is because you have week by week curriculum and action steps. That makes the program more effective. And then eventually you just turn that into a course
+that can sell on its own until people want to work with you one on one. So pillar number four is marketing, and I'll just make this extremely quick,
+is that if you don't promote yourself, you're not going to make money. It's as simple as that.
+People come to me and they're like, Dan, why am I not making money? Or people come back to me and they're like, Dan,
+why am I not making money anymore? And the reason is because you're not doing the things that make money. You stop promoting yourself and you don't realize it.
+You cut off a certain channel and you just stop paying attention to that habit, and you didn't realize how much it was contributing
+to your revenue. So how do you market this service? One is content. You try to promote yourself
+every single day under one of your posts. Second is a lead magnet or a free download based on the basics around
+what it is that you sell. So if you sell Webdesign, show them how to set up WordPress or a landing page,
+or sell a checklist, or not sell, but have a free download for a checklist. From there they get entered into a newsletter.
+So you promote your lead magnet every single day. To get newsletter subscribers, you write a weekly newsletter
+that gives more details and insights and valuable advice based on, let's say, web design. For this,
+you promote your product or service, your service here in your newsletter, and then that's slowly you promote every single day
+and you refine that system over time. And if you aren't making as much money as you want, then you change something. You try a new strategy,
+so on and so forth until you start to make money. It's just trial and error until you get there.
+People can give you an exact system I can give you. Two are a writer to teach you how to write content and create a newsletter and have that be impactful.
+But that's still not a cure all to everything. Like a course is just education. You don't take one course in your lifetime.
+You take like life is a course and most people aren't paying attention to it.
+The path to $1 million says one person working four hours or less do not work more than four hours.
+Start with client work. Get results. Make money. Build your audience. Prioritize your work. Repeat steps three through five until you reach 1 million.
+Then don't stop. I want to talk to you about a concept that I came up with called Coase Law.
+Yes, that's named after me. Yes. I'm narcissistic. I think it's a cool name. Creative work evolves to earn more in the time allotted
+for its completion. This demands creativity, growth, and skill acquisition to solve problems that prevent this evolution.
+so we've all heard about Parkinson's Law, which is that work expands to fill the time allotted for its completion.
+But this is a step further. This is saying that creative work or the correct work for you or your life's work has room to evolve.
+Because with Parkinson's Law, it. I'm sure it accounts for this in some alternate dimension.
+But your work expands, but your income doesn't. So if you're only focusing on the same thing in your work
+doesn't evolve, then you're going to make the same amount. You're going to be doing less work if you follow Parkinson's Law,
+but you're not going to be making more over time. The reason I came up with this is because I just see it every day, and people
+talk to me every day in my DMs and they say, like, Dan, I started out in freelancing. I don't know how to get out now.
+I feel like I built myself into a second 9 to 5, and I realize that as well. But if you're an entrepreneur,
+you see that that's a problem that needs solving. That's what entrepreneurs do. They identify problems and they solve it.
+So what's the next step after that? If you're a freelancer working through just cold outreach and gaining clients,
+you set yourself up to fail. From the start, you didn't build an audience with an audience, you can pivot out as your audience grows two
+different styles of offers that allow you to make more in the same amount of time. That's why I talk about the four hour workday philosophy
+as one person. I don't work four hours a day right now. I work a lot more because I'm building cortex, but as a one person business,
+it is more than possible to make $1 million plus a year working four hours a day. People don't believe me when I say that,
+but it just takes simple logic. It doesn't take too long to write three tweets a day.
+It just doesn't. It doesn't take too long to write one to at a week, especially if you get better at that skill.
+It can take less than an hour a day. Probably way less than that to write a week's worth of content.
+And if you're actually growing and you know how to grow on social media and you're generating millions of impressions per month,
+where do those millions of impressions go? If you spend 15 minutes a day promoting your work? If you spend 45 minutes a day writing a newsletter,
+you now have all of this traffic going to your product or service that at a specific conversion rate
+for however many people click through? That's a lot of money if you do the math. The reason you don't believe it is because
+then your entire life you've been conditioned to, oh, I work eight hours a day. I make this amount of money for that amount of work.
+You're not in the entrepreneur mindset of entrepreneurs don't work on an hourly basis. They work based on the value that they provide.
+some entrepreneurs like I don't understand where the dissonance here is, where some entrepreneurs, they don't work at all
+because they have a business that runs for them through automation and having a team, etc.. The thing is, is that if you aren't seeing results, you weren't growing, you weren't
+actually selling anything. Systematizing that process is just going to leave you there. You need to actually get good at what you're doing before that.
+So some metrics, if you aren't growing by 1500 to 3000 followers a month on social media,
+you're doing something wrong and you can do better. From there, I think it's pretty self-explanatory that if you have that consistent amount of growth
+over a year or two years, you can make a good amount of money way more than you're used to.
+I'll add on to that, if you weren't getting 1500 to 3000 followers a month in under 30 minutes
+a day of work, you're doing something wrong. So let's actually break down how code law comes into play
+so you can evolve from $0 to $100,000 to $1 million. This will make sense.
+The first step is to just start with client work. Because as one person without an audience, client work can be the best option.
+But I talk about ways around this in mental monetization. If you don't want to start with client work, you can check out Mental Monetization.
+I have strategies for building a digital product and being able to sell and grow your audience at the same time,
+so you can skip client work. But for the sake of illustrating this concept, we're going to start with client work.
+Because the thing here is you can land clients for 1000 to, let's say, $10,000 if you're very good at what you do.
+So you only need 2 to 3 clients a month to replace your current income. So here, if we're sticking with a four hour time
+frame for doing work, here's what you're going to do. One hour per day prospecting for new clients 3 to 5 hours
+per week on sales calls, 2 to 4 hours per week on client calls, one hour per week writing content for audience and clients,
+and the rest is filled with pour over time from any of these. Stage two is to build an audience and evolve one layer.
+Because with a client business, you can only take on so many clients with four hours of work a day.
+It just that's just how it goes. And so without the four hour workday cut off, you're not going to have a time
+where you're like, okay, I need to evolve. And if you work 8 to 9 hours a day doing client work, you're not going to have any time to evolve.
+So you need that buffer. So here's a path you can take when you're at that point where I have too many clients,
+my audience is growing, but I need to get out of client work or at least reduce it. First is just build an audience with writing
+because you don't want to waste time on video editing and graphics. Yet you use writing on social media in a newsletter to build an audience.
+And if you need an example of this, just look at my Instagram, LinkedIn and act. So I'm not talking about creating these videos yet.
+I'm not talking about the fancy reels or anything. Just write. Next is use a new client model.
+So create a program, tutorials or curriculum and take on more clients and a group coaching setting that brings
+your client work down to 1 to 2 hours a week. You can also get unique with your fulfillment here
+where you can charge a bit less, take on more, but do less calls or no calls, right?
+You can do that. You don't have to conform to the typical coaching offer. You can create your own offer.
+So if I wanted to offer unlimited texts to me every single day while guiding them through a curriculum,
+I could do that and charge a lower price than I normally was and take on more clients and be able to handle more because of that.
+So that's what you do in the in-between stage. So now, thanks to Ko's law, you've increased her earning
+potential from 100 k year with client work to 305 hundred K a year just by changing the way that you fulfill what you can do
+and having more of an audience so you can take on more clients and you have more potential clients in your audience. Stage three is to productize with your audience growth
+distribution equals freedom, and an audience equals distribution. You can turn your client work into a digital product at any time.
+For extra income. And the thing with that is when you sell a product and people buy it, people are more likely to hire you for client work as well.
+So just by having a digital product, even if you don't have that large of an audience, people can buy it. They see your expertise,
+they realize, I don't want to do this myself or I need more help doing it. They reach out to you. You close them as a client.
+People with a digital product often land clients more and faster than people without one, so it's just smart to build a curriculum along
+the way as you're doing the client work, so that you can sell that and get more clients in the future. If you're dead set on client work.
+But then in this third stage, you create a cohort based program. So you charge less than before, but take on more customers.
+And thanks to your large audience, you can earn more than group client model while working the same amount of time.
+Next is build a standalone digital product. So use your teachings and results from your client work to build a successful product.
+You build it once and it sells while you sleep adding to your income. Then you can leave client work if you want.
+You may see a dip in income at the start, but that newly allotted time is used to diversify platforms,
+increase revenue, and improve audience growth speed. So again, thanks to code law, you've increased your earning potential from 300 K a year
+to 1 million a year because you have a bigger audience, you have a digital product that you don't need to spend any time fulfilling.
+Aside from occasional support, and you can take on clients on top of that. And you can run a cohort based program
+that every enrollment period. Let's say you run four cohorts a year. That's a massive spike in revenue.
+And then in between that, you sell the digital product. So during this time, your time is allotted
+to 1 to 2 hours per week for selling your cohort program, two hours per day, writing content to fuel growth in 1 to 2 hours
+a day, building products that could take you even further. So this entire time, through that entire evolution, you have worked four hours a day and you've increased your income
+because by working four hours a day, you force yourself to change how you work in a more leveraged
+fashion. You didn't add on more work and ruin that possibility. You just focused on leverage and distribution,
+the things that you actually need to make money. And at this point, if you wanted to, if you still just wanted to make 100 K a year,
+you could decrease your work time to 30 minutes a day. And then at this point, once you actually have this cash flow and distribution,
+you can build whatever you want. You can build a software, you can build your new startup. You have all of these connections.
+You have founders sitting in your audience. Or if you don't, you have an audience of however many thousand people that can refer you to them.
+So you can get investors better. You can get a job better. You can find people for your team better. It's just an overall benefit.
+Now, if you want to learn more about the one person business model, I have an entire playlist on YouTube for that series.
+It was a very popular topic of mine for a while, but specifically I would recommend the most profitable niches you
+the rise of the value creator and anything related to writing. So there's a lot of them are just called learn this skill.
+If you want to survive or things like that, you'll see them. You'll know when you see them.
+And if you want me to teach you how to start one, you have to learn the skills necessary to start one. So that's writing with two.
+Are a writer building a digital product with mental monetization. Or you can get both if you grab, digital economics.
+And that's just a larger masterclass. But personally, I'd recommend starting with two a writer, because you can always just upgrade by.
+I allow you to upgrade in the actual modules. Now, if you want my writing a note taking app, I know there's a lot of promotions.
+I apologize, but not really. This is shameless cortex. I've been building for over a year now with my dev team
+and my co-founders. It's been an incredible experience. The writing app is about to launch, so if you want early access to that,
+or you just want to check it out when it is launched, go to cortex dot SEO and just all the links are in the description for all of these.
+So thank you for watching. Like subscribe while you're at it. See you in the next video. Peace.
+Can you help me understand this presentation  above, better by reformatting it into a report? Please be sure to put the salient point forward.
+ Make the implications of the concepts in the video very apparent and easy to understand.
+
+Please ensure the report;
+
+breaks the document into parts with titles.
+Make the implications of the concepts clear,
+Identifies potential risks and opportunities.
+
+use as many words as you need to cover the key points of the conversation.
+
+use as many parts as you need to organize the information.
+use as many points as you need to cover the area being worked.
+
+Use Heading 1 (Markdown #) for document title.
+Use Heading 2 (Markdown ##) for the main sections.
+Use Heading 3 (Markdown ###) for subsections.
+Provide a final section titled "Takeaways for a Cocktail Party" with Heading 2.
+Ensure that the summary is accurate and covers all the key points of each section.
+
+# Document Title
+# Section 1: [Main Topic]
+The  narrative of this portion of the document, written in a clear pleasant prose.
+Include points if they are helpful
+
+### Subsection 1.1: [Subtopic]
+The  narrative of this portion of the document, written in a clear pleasant prose.
+Include points if they are helpful
+
+## Section 2: [Next Main Topic]
+The  narrative of this portion of the document, written in a clear pleasant prose.
+Include points if they are helpful
+
+### Subsection 2.1: [Subtopic]
+The  narrative of this portion of the document, written in a clear pleasant prose.
+Include points if they are helpful
+
+## Takeaways for a Cocktail Party
+overview of the takaways and why
+- Interesting fact 1 with some context
+- Interesting fact 2 with some context`;
+    const prompt3 = `4:14
+idea so number
+14:16
+one
+14:18
+AI
+14:20
+Auto Specialist so we have an AI
+14:22
+automation specialist um let me write
+14:25
+all of these out here first for you so
+14:26
+then we have two text
+14:29
+based agent I'm not they're all
+14:31
+Specialists I'm not going to write it
+14:32
+every time um three voice
+14:36
+agent specialist four
+14:40
+is zapia ecosystem specialist and I've
+14:43
+run into space here number five is chat
+14:46
+B specialist so these are five different
+14:49
+Niche types of remember that little
+14:51
+diagram I did that you got the
+14:57
+broad and then you've got the
+15:02
+niched now this isn't this is niching
+15:05
+your agency down by solution type and
+15:08
+you can always go broader at any point
+15:09
+but the idea is that it's easy to become
+15:11
+an expert in in a narrow area within a
+15:13
+short space of time and therefore be
+15:15
+able to charge expert rates um than
+15:18
+trying to be Broad and taking a lot
+15:19
+longer to be kind of a a midlevel
+15:22
+intelligence or or understanding of the
+15:24
+whole field so it's better to go deep
+15:25
+initially and then over time you can
+15:27
+broaden out to different areas so these
+15:30
+are basically starting blocks that I
+15:31
+want to give you and just spoon feed you
+15:33
+I know the hardest thing when you're
+15:34
+starting these businesses I I started my
+15:38
+e-commerce stores like four or five
+15:39
+years ago and when I was getting started
+15:41
+it was purely the analysis paralysis of
+15:43
+having so many options and concerns
+15:46
+about the sequence in which I should do
+15:48
+them I'm trying to just spoon feed this
+15:49
+to you all here's five different ways
+15:51
+and I'm going to give you stepbystep
+15:53
+instructions so that you don't have to
+15:54
+use your brain for the next 2 3 months
+15:57
+learn the stuff follow the process of
+15:59
+sharing a journey as well and 90 995 90
+16:03
+ideally 100% of you are able to actually
+16:05
+put some uh put some rubber to the road
+16:07
+and progress in the space by using at
+16:09
+least one of these so going through
+16:11
+these an AI automation specialist is
+16:14
+different from a general AI agency
+16:16
+because they're going to be specializing
+16:17
+in specifically AI automations on things
+16:19
+like make.com and air table so this is
+16:21
+primarily based around um
+16:27
+make.com and Air
+16:29
+table so these are the only tools you
+16:32
+really need to learn to become an AI
+16:33
+automation specialist um and I've got
+16:35
+some examples of guys who are
+16:36
+successfully running these agencies as
+16:38
+well so example one is uh sh I'll put
+16:42
+him up on screen sh Matthews great guy
+16:44
+he was out in Dubai with me recently for
+16:46
+our recent AI agency Mastermind um sh is
+16:49
+running a specifically AI automation
+16:50
+focused agency um we also have SJ member
+16:53
+of my accelerator who's recently I had
+16:55
+him recently on the channel so I'll put
+16:57
+that up here somewhere as well if you
+16:58
+want to learn more about his story but
+16:59
+he's come in as a complete non-developer
+17:02
+decided to learn make.com and is now
+17:04
+making a supplementary income to his
+17:05
+main job which is equaling in some
+17:07
+months is paying more than his actual
+17:08
+job so U SJ and Char two examples of AI
+17:11
+automation Specialists and at the end of
+17:14
+this video I'm going to let you know how
+17:15
+you can actually get the step by step so
+17:17
+I've got about six to 10 steps in each
+17:20
+of these strategies that is available on
+17:22
+a document that I'm going to give you at
+17:23
+the end so if you want to get that I'll
+17:25
+be letting you know where to get it at
+17:26
+the end but I don't want to give that
+17:27
+away too early right so each of these
+17:29
+has attached to it like a 10-step plan
+17:31
+so if you're interested in any of these
+17:33
+at any point then make sure you stick
+17:34
+around for for that check space agents
+17:38
+we have um these are a little more
+17:40
+complicated but the
+17:42
+gpts if you played around with open AI
+17:45
+chat GPT the gpts uh feature that they
+17:47
+released that's a consumer facing Tech
+17:49
+bace agents uh framework and and
+17:52
+platform you also have the assistance
+17:54
+API um so this is how you can build gpts
+17:56
+and and use them programmatically across
+17:58
+anywhere in the world for to build into
+17:59
+applications for your clients so text
+18:01
+based agents are different from chat
+18:03
+Bots and that they are basically you're
+18:05
+building custom chat GPT like
+18:06
+experiences for your clients and that's
+18:08
+free form that's open-ended that's
+18:10
+conversational um you might be using
+18:12
+tools you might be using custom
+18:13
+knowledge these are like custom versions
+18:15
+of chat GPT is the easiest way to think
+18:17
+of these um I've actually got my
+18:18
+software
+18:21
+agentive on top of this which allows you
+18:24
+to make gpts and put them on WhatsApp
+18:26
+put them on websites Etc so I'm very big
+18:28
+and also my agency morning side is very
+18:30
+big in the check space agent space um
+18:34
+this is something that I'm I'm really
+18:35
+big on I think this is a great place to
+18:36
+start um but you guys can make your
+18:39
+choice at the end when you get the you
+18:41
+get the step by step so text based
+18:42
+agents You're Building custom chat gbt
+18:45
+applications for your clients and
+18:46
+putting them on WhatsApp putting them on
+18:47
+websites various places and uh your
+18:50
+buddy's software also helps you do that
+18:53
+so voice space agents I'm sure you've
+18:55
+heard I've talked about a lot on the
+18:57
+channel I think the voice AI
+18:59
+Space is really just getting started and
+19:01
+all of the other guys that are in my
+19:03
+accelerator and and my close Network
+19:05
+they're all making a a sh ton of money
+19:07
+right now selling these voice AI
+19:08
+Solutions um so the SP space is
+19:10
+extremely hot it's moving very quickly
+19:13
+if you wanted to jump in and become an
+19:14
+expert I've seen guys go in and be an
+19:16
+expert within space of like one to two
+19:18
+months have really applied effort in
+19:20
+this and if you get in the right circles
+19:22
+I mean all of my friends that are
+19:23
+selling these Solutions are just freely
+19:25
+sharing like this is what's working this
+19:26
+is what people are selling um this is
+19:28
+what people want to buy so this is a
+19:29
+really good uh really good space to be
+19:31
+in you've got platforms like um Bland AI
+19:35
+shout out the guys at Bland uh we've got
+19:38
+um what is it
+19:40
+AI there's a there's a new one of these
+19:42
+every week so don't uh forgive me if I
+19:44
+forget one um synth flow
+19:47
+syn flow there's a whole bunch of
+19:50
+different platforms right there's a
+19:53
+vapy HS different platforms you can
+19:55
+learn you can basically just pick one
+19:57
+decide to be good at it and step-by-step
+19:59
+strategy that I I'll give to you has a
+20:00
+ton of excellent resources that are all
+20:02
+on YouTube all of the resources that I'm
+20:04
+providing and the step-by-step guides
+20:05
+are going to be free um voice space
+20:08
+agent space going to be huge really
+20:11
+popping off right now um great place to
+20:13
+be in in my opinion and you have the the
+20:15
+zapia ecosystem we have some examples
+20:18
+actually of these guys so we have sh and
+20:20
+SJ we're doing AI automation um agency
+20:23
+specifically focused on the AI
+20:25
+automation space u then we have myself
+20:27
+morning side
+20:30
+my agency is primarily focused on this
+20:32
+through our own software um so we focus
+20:35
+on Tech Bas agents primarily also have
+20:39
+Isaiah member of my accelerator original
+20:42
+member of my community um and he's
+20:44
+selling Tex based agents AI appointment
+20:46
+sets for Instagram DMS I've recently
+20:48
+done an interview with him on the
+20:49
+channel if you want to learn more about
+20:50
+how he I think he's making $25,000 a
+20:53
+month now on that and that's soon to be
+20:54
+more if you want to watch that there'll
+20:55
+be tag somewhere up there isaah is doing
+20:58
+very well myself and the team selling
+21:00
+agents to agent of doing very well as
+21:02
+well voice base agents we have guys like
+21:05
+uh
+21:07
+Mark and
+21:09
+Taha I've had mark on the channel um a
+21:11
+long time ago but I'll actually link
+21:13
+their channels down below if you want to
+21:14
+check them out and they're going to be
+21:15
+linked all through these documents as
+21:17
+well so scrap the description they're
+21:18
+going to be all through these documents
+21:19
+but examples of people who are as
+21:20
+successfully running these types of
+21:22
+agencies are going to be in the document
+21:23
+as well so maraha jannis I'll pop them
+21:26
+up screen you guys might know jannis by
+21:28
+now um good friend of mine and he's
+21:29
+really crushing it in the space using
+21:31
+voice agents then the zappy ecosystem is
+21:34
+an interesting play because the zapia
+21:37
+ecosystem has got so much to it now
+21:39
+there's tables there's uh there's zaps
+21:41
+in general there's canvases there's
+21:42
+chatbots there's so much crammed into
+21:44
+the zappy ecosystem and it's all no code
+21:46
+as well so if you're looking to just get
+21:48
+started in the space and really get
+21:50
+eased into Ai and Automation and and
+21:52
+building these agencies the zappy
+21:54
+ecosystem is a good way to just block
+21:56
+out all the and all the noise
+21:57
+and just say this place which is very
+21:59
+well documented huge Community great
+22:01
+support I'm going to just focus on this
+22:03
+area so if you're if you're really
+22:05
+concerned about the technical nature of
+22:06
+building some of these Solutions voice
+22:08
+agents can get a little bit ner on the
+22:09
+code if you're doing things like vapy
+22:12
+Tech Spas agents uh when you're doing
+22:14
+customer Integrations of different
+22:15
+platforms can get a little bit Gilly um
+22:17
+and doing custom front-end interfaces AI
+22:20
+automation not usually too bad um this
+22:23
+is probably a good place to start as
+22:25
+well if you're a bit concerned about
+22:26
+that but the zappi e system generally
+22:29
+being a like fundamentally no code
+22:31
+platform is a great place to get started
+22:33
+so you can build um on
+22:36
+here
+22:39
+automations chat
+22:43
+Bots you're can to have like data
+22:47
+management so you can integrate AI into
+22:52
+all of these and be creating value with
+22:54
+AI through the through the zapia
+22:56
+platform so good place to look into if
+22:59
+you're concerned about the the the
+23:01
+development or the coding nature of a
+23:02
+lot of these
+23:03
+Solutions I I personally if I was
+23:05
+starting off brand new i' would be
+23:06
+seriously looking at the zappia
+23:07
+ecosystem because they're building a lot
+23:08
+of cool stuff as well so it's good it's
+23:10
+a good long-term bit and zappia's also
+23:12
+got zapia Central which I've talked
+23:13
+about on the channel uh
+23:15
+s talked about on the channel recently
+23:18
+and it's their AI hub for creating AI
+23:21
+agents through zapia and again all no
+23:23
+code so it's like this but easier so
+23:25
+zappier is a very good thing to to be
+23:26
+looking into if you are concerned about
+23:28
+the the uh development side of things
+23:30
+should probably jump over this way
+23:31
+finally chatbot specialist so this is
+23:35
+different to textbase agents um I'm
+23:37
+going to make a video on the difference
+23:38
+between chatbots and agents um soon
+23:40
+because I probably should just make that
+23:42
+clear um but Cliff Notes text based
+23:45
+agents are these CH chat gbt style
+23:47
+experiences that are open-ended you can
+23:50
+ask them endless questions they might
+23:52
+have knowledge pulled in they might have
+23:53
+tools pulled in but it's it's
+23:54
+fundamentally an open-ended and
+23:56
+conversational interaction
+23:59
+chatbot building is more so focused on
+24:02
+uh things like voice flow and I've
+24:03
+talked about voice flow for over a year
+24:05
+now and that's my goto chatbot building
+24:07
+platform and I differentiate these from
+24:09
+Tech Bas agents and that chatbots I need
+24:11
+to program and design uh piece by piece
+24:14
+and I have to build all the logic if I
+24:15
+don't build the logic it's not going to
+24:17
+be there so it needs to be like okay
+24:19
+well if this comes in and we do
+24:21
+something
+24:22
+here okay well it's either going to go
+24:24
+up here or it's going to go down here
+24:26
+where you've got much more of a
+24:27
+structured layout and control over the
+24:28
+flow and functionality so if you don't
+24:30
+build it it's not going to be in there
+24:32
+but with textbase agents you don't need
+24:34
+to program there's no programming like
+24:36
+this you program it at the prompt level
+24:38
+so when you write your little prompt for
+24:40
+the agent that's the programming of the
+24:42
+textbase agent here you actually need to
+24:44
+program it by telling it what to do when
+24:46
+XYZ happens right so these are a little
+24:49
+bit different they're not worse they are
+24:52
+in some cases you want more control over
+24:53
+the solution that you're building and
+24:55
+and the functionality within it
+24:56
+sometimes these are a little bit too
+24:57
+wild and and unhinge to to get the
+25:00
+functionality that your client wants um
+25:02
+and also these can include buttons and
+25:04
+things like this and buttons make it it
+25:05
+easier and better to use for your
+25:06
+customers in various circumstances so
+25:08
+chatbot specialist still a very valid
+25:10
+one to to be looking into um I thank the
+25:13
+The Voice flow to
+25:17
+Whatsapp because you can put a WhatsApp
+25:19
+app with all these buttons and it can do
+25:20
+things the the automation of all the all
+25:23
+of key businesses processes with
+25:24
+WhatsApp via voice flow I think is is a
+25:27
+great stack to get started you can look
+25:28
+at any any business you can basically
+25:31
+walk into and go say hi do you can try
+25:33
+to take the core functions of that
+25:34
+whether it's booking a table reserving
+25:36
+meeting the meeting a designer or or
+25:39
+meeting the team Etc can all be put into
+25:40
+some kind of voice flow chat bot that
+25:42
+you can be then be put on WhatsApp I
+25:44
+mean Americans you're a bit behind on
+25:46
+the WhatsApp buzz but the rest of the
+25:47
+world is is very very uh eager to to be
+25:49
+adopting things like this so for chatbot
+25:51
+specialist a great example of this is
+25:54
+big man brandan I'll put his channel
+25:58
+you might seen him Brendon J Australian
+26:00
+guy smashing in the space doing some
+26:02
+really great tutorials so if you want to
+26:03
+check out his channel that'll be linked
+26:05
+on the uh on the document for this
+26:06
+particularly um but those are the five
+26:08
+different
+26:10
+types and again these are narrow entry
+26:14
+points to the space as a whole so you
+26:16
+might decide I'm going to master this
+26:18
+and this and get really good at it and
+26:21
+that's going to be my entry point and
+26:22
+I'm going to make those the first
+26:23
+solutions that I sell and over time you
+26:24
+can broaden and take on different
+26:26
+challenges but you need to start
+26:27
+somewhere and the reason a lot of you
+26:29
+aren't starting is because you don't
+26:31
+have a clear you aren't able to to cross
+26:33
+off the Alternatives you're looking at
+26:35
+oh voice stuff oh Tex St oh I need to
+26:37
+also do make an make an air table I'm
+26:39
+trying to give you a focused road map
+26:43
+for two to three months so that you can
+26:45
+actually get a start in the space and be
+26:46
+able to cross some of these Alternatives
+26:47
+off so in order to get the step-by-step
+26:50
+guides for each of these it's between 6
+26:52
+to 10 steps and resources so it might be
+26:55
+free online courses it might be V videos
+26:57
+that I've made my my friends have made
+26:59
+some of these guys
+27:00
+here it's going to walk you through even
+27:02
+free resources from places like make
+27:05
+that has the uh that have their ownmy
+27:08
+and things like this so I've curated
+27:09
+over the space of uh like a couple of
+27:12
+days the best resources for learning
+27:13
+each of these and put them into a
+27:14
+sequence for you so all of this is going
+27:17
+to be available CU I I can't really like
+27:19
+throw it all at you in the description
+27:21
+I'm going to make a post on my school so
+27:24
+I've got a free school Community if
+27:25
+you're interested in building AI
+27:26
+businesses then my my school Community
+27:28
+is kind of the place to be um I'm in
+27:31
+there doing free q&as once a week and
+27:34
+the rest of the community are all
+27:35
+actively building their own AI agencies
+27:37
+consultancies uh sasses all of the the
+27:40
+good stuff that you want to be around if
+27:42
+you're serious about using this this
+27:44
+opportunity so that's really all it is
+27:46
+and I'm going to be talking about this a
+27:47
+lot more uh on my channel but how I've
+27:51
+been able to do some pretty cool stuff
+27:53
+with my life since I I got into the
+27:54
+space it's lit been 18 months and I've
+27:57
+I've built quite possibly the the dream
+28:00
+life that i' I've always wanted I have
+28:01
+all of my friends here in Cape Town at
+28:03
+the moment we're all working together my
+28:05
+whole thing was always just cool
+28:07
+with cool people and I've been able to
+28:08
+achieve that and the more people that I
+28:10
+can get to use this opportunity to
+28:12
+achieve that for themselves is uh is the
+28:15
+ideal outcome for for me and if I can
+28:17
+make videos with this and wave my hands
+28:18
+around and make that happen in other
+28:20
+people's lives and that's something I'm
+28:21
+pretty proud of and more than happy to
+28:22
+spend an hour W waving my hands around
+28:24
+in front of whiteboard
+28:26
+for and of course this massive
+28:28
+incentives for myself as well if I'm
+28:29
+able to educate you guys appropriately
+28:33
+and get you successful I also have
+28:35
+software and if you use my software to
+28:37
+build your
+28:39
+agencies then I can make a lot of money
+28:42
+as well so the whole point is that I
+28:44
+introduce you to the stuff at some point
+28:46
+you might end up using my software and
+28:47
+that'll help you to make more money and
+28:49
+then we all win right so that's the
+28:52
+that's the agreement we have on this
+28:53
+channel but if you want to get access to
+28:54
+all of this it is on the
+28:56
+school free to Jo Jo it'll be in the
+28:58
+description and if you go to the YouTube
+29:01
+resources um it's a little tab on school
+29:04
+once you get in it should you should get
+29:05
+let in within 10 15 minutes or so
+29:07
+there'll be a little tab called YouTube
+29:08
+resources and you click on that you find
+29:10
+the title of this video there'll be a
+29:11
+whole post and in there I would have
+29:13
+link to all of the resources for all
+29:15
+these different strategies
+29:16
+so no excuse now you got to get started
+29:20
+um that's that's it's real it's it's
+29:23
+real I'm living proof of it and there
+29:24
+are so many other people in the
+29:25
+community I've interviewed ton of them
+29:27
+on my channel now
+29:28
+if you want to use this AI thing for
+29:31
+your benefit and to actually not miss
+29:34
+like it sounds so cringe and cliche but
+29:35
+not to miss this one again like we get
+29:37
+these once every 5 10 years right ually
+29:39
+10 and this is the one so use it that's
+29:43
+all::::    Can you help me understand this presentation  above, better by reformatting it into a report? Please be sure to put the salient point forward.
+ Make the implications of the concepts in the video very apparent and easy to understand.
+
+Please ensure the report;
+
+breaks the document into parts with titles.
+Make the implications of the concepts clear,
+Identifies potential risks and opportunities.
+
+use as many words as you need to cover the key points of the conversation.
+
+use as many parts as you need to organize the information.
+use as many points as you need to cover the area being worked.
+
+Use Heading 1 (Markdown #) for document title.
+Use Heading 2 (Markdown ##) for the main sections.
+Use Heading 3 (Markdown ###) for subsections.
+Provide a final section titled "Takeaways for a Cocktail Party" with Heading 2.
+Ensure that the summary is accurate and covers all the key points of each section.
+
+# Document Title
+# Section 1: [Main Topic]
+The  narrative of this portion of the document, written in a clear pleasant prose.
+Include points if they are helpful
+
+### Subsection 1.1: [Subtopic]
+The  narrative of this portion of the document, written in a clear pleasant prose.
+Include points if they are helpful
+
+## Section 2: [Next Main Topic]
+The  narrative of this portion of the document, written in a clear pleasant prose.
+Include points if they are helpful
+
+### Subsection 2.1: [Subtopic]
+The  narrative of this portion of the document, written in a clear pleasant prose.
+Include points if they are helpful
+
+## Takeaways for a Cocktail Party
+overview of the takaways and why
+- Interesting fact 1 with some context
+- Interesting fact 2 with some context`;
+  
+    function populateTextarea(prompt) {
+      document.getElementById('prompt').value = prompt;
+    }
+  </script>
+{% endblock %}

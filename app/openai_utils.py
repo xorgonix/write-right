@@ -25,7 +25,7 @@ def get_api_key():
     load_env_vars()  # Reload environment variables
     return os.getenv("OPENAI_API_KEY")
 
-# Initialize OpenAI client
+# Initialize OpenAI clientgit 
 api_key = get_api_key()
 print(f"API Key: {api_key}")
 
@@ -217,3 +217,33 @@ async def synthesize_style_guide(tone_vocabulary, sentence_structure_punctuation
         )}
     ]
     return await analyze_text(messages, model, temperature=0.7, max_tokens=1500)
+
+
+async def call_llm(messages, model="gpt-4o", temperature=0.7, max_tokens=1000, frequency_penalty=0, presence_penalty=0):
+    start_time = time.time()
+    print("Analyzing text...")
+    print(f"messages: {messages}")
+    print(f"model: {model}")
+    print(f"temperature: {temperature}")
+    print(f"max_tokens: {max_tokens}")
+    print(f"frequency_penalty: {frequency_penalty}")
+    print("===================================================================================================== ")
+    
+
+    response = await client.chat.completions.create(
+        model=model,
+        messages=messages,
+        temperature=temperature,
+        max_tokens=max_tokens,
+        frequency_penalty=frequency_penalty,
+        presence_penalty=presence_penalty
+    )
+    end_time = time.time()
+
+    content = response.choices[0].message.content.strip()
+    tokens_input = response.usage.prompt_tokens
+    tokens_output = response.usage.completion_tokens
+    tokens_total = response.usage.total_tokens
+    time_taken = end_time - start_time
+
+    return content, tokens_input, tokens_output, tokens_total, time_taken
