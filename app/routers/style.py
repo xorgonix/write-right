@@ -94,6 +94,10 @@ async def post_create_style(request: Request, db: Session = Depends(get_db), use
 @router.get("/styles", response_class=HTMLResponse)
 async def list_styles(request: Request, db: Session = Depends(get_db)):
     styles = db.query(StyleDoc).all()
+    #print all the style ids
+    for style in styles:
+        print("---------------------------------->>>", style.id)
+        
     return templates.TemplateResponse("list_styles.html", {
         "request": request,
         "styles": styles,
